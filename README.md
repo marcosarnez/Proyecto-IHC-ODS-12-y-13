@@ -33,7 +33,7 @@ npm test
 
 El inspector abre la base en modo lectura y muestra los puntos con su versión, sus materiales y la bitácora. En [el guion de defensa](docs/DEFENSA.md) están los pasos de la demo, el modelo relacional, consultas de lectura y preguntas sobre CRUD, correo, patrones, SOLID e IHC.
 
-La carpeta [diseno/figma](diseno/figma/README.md) contiene los marcos de las correcciones y un importador para crear los flujos navegables de Figma.
+El [prototipo en Figma](https://www.figma.com/proto/qg2UK9hoL5fRxozU6JLpLY/EcoMapa-%E2%80%94-Segunda-entrega?node-id=84-546&scaling=min-zoom&content-scaling=fixed&page-id=83%3A2&starting-point-node-id=84%3A546&show-proto-sidebar=1) reúne los recorridos del estudiante, del perfil y de la administración web. La carpeta [diseno/figma](diseno/figma/README.md) contiene los vectores y un importador para crear otra copia editable.
 
 ## Organización del código
 
