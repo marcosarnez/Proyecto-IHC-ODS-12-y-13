@@ -8,6 +8,8 @@
 
 Prepara el [mapa](http://127.0.0.1:5173/), el [panel](http://127.0.0.1:5173/admin/) y una terminal en el repositorio. La primera terminal queda con `npm run dev`. Usa una ventana privada para el panel si quieres mantener ambas sesiones abiertas.
 
+Para mostrar la versión pública, abre el [mapa en Vercel](https://proyecto-ihc-ods-12-y-13.vercel.app/) y el [panel en Vercel](https://proyecto-ihc-ods-12-y-13.vercel.app/admin/). Lleva la clave de la demo. Crea un punto desde el mapa, recarga otra pestaña para encontrarlo y confirma `INSERT`, `UPDATE` y `DELETE` en la bitácora del panel. Usa la demo local cuando te pidan mostrar las filas y el SQL en terminal.
+
 | Paso | Qué mostrar | Qué debe aparecer |
 | --- | --- | --- |
 | 1. Mapa | Filtra por vidrio, abre un punto y toca el corazón. | Filtro activo, ficha y aviso al guardar el favorito. |
@@ -29,6 +31,7 @@ Prepara el [mapa](http://127.0.0.1:5173/), el [panel](http://127.0.0.1:5173/admi
 | Redirección al salir | La API revoca la sesión y el navegador vuelve al mapa. | Perfil y panel |
 | Coherencia del corazón y la estrella | Corazón para favoritos y estrella para el saldo de EcoPuntos. | Mapa, ficha y perfil |
 | Feedback de operaciones | Errores junto al campo, progreso mientras se guarda, confirmación tras respuesta del servidor y diálogo antes de borrar. | Formulario, inicio de sesión y panel |
+| Sitio para computadora y celular | En computadora, navegación lateral y mapa con lista al lado. En celular, navegación inferior y contenido apilado. | Mapa en dos tamaños y [prototipos](../diseno/figma/README.md) |
 
 ## Base de datos y CRUD
 

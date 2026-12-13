@@ -176,7 +176,11 @@ test('modo de correo real entrega al adaptador y omite el código en la respuest
 });
 
 test('el contrato de Turso inicializa el catálogo y protege la demo alojada', async t => {
-  const db = await conectarTurso(createClient({ url: ':memory:' }));
+  const cliente = createClient({ url: ':memory:' });
+  const inicial = await conectarTurso(cliente);
+  assert.equal((await inicial.una('PRAGMA user_version')).user_version, 0);
+  assert.equal((await inicial.una('SELECT MAX(version) AS version FROM migraciones_ecoreport')).version, 2);
+  const db = await conectarTurso(cliente);
   const env = { ECOREPORT_DEMO_ACCESS: 'clave-ficticia-para-pruebas', TURSO_AUTH_TOKEN: 'firma-ficticia-de-prueba' };
   const opciones = { db: { ...db, close: () => {} }, alojado: true, env };
   const emisor = await iniciar(opciones);

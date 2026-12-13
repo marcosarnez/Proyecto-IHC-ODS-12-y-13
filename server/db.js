@@ -97,6 +97,13 @@ export function adaptarSqlite(db) {
   };
 }
 
+async function versionTurso(db) {
+  const tabla = await db.una("SELECT name FROM sqlite_schema WHERE type = 'table' AND name = 'migraciones_ecoreport'");
+  if (!tabla) return null;
+  const { version } = await db.una('SELECT COALESCE(MAX(version), 0) AS version FROM migraciones_ecoreport');
+  return version;
+}
+
 export async function conectarTurso(cliente) {
   const consultar = (conexion) => ({
     una: async (sql, ...args) => (await conexion.execute({ sql, args })).rows[0],
@@ -121,17 +128,21 @@ export async function conectarTurso(cliente) {
     close: () => cliente.close()
   };
 
-  const versionInicial = (await base.una('PRAGMA user_version')).user_version;
-  if (versionInicial < MIGRACIONES.at(-1).version) {
+  if ((await versionTurso(base) ?? 0) < MIGRACIONES.at(-1).version) {
     await base.transaccion(async (db, tx) => {
-      const version = (await db.una('PRAGMA user_version')).user_version;
+      const registrada = await versionTurso(db);
+      const version = registrada ?? (await db.una('PRAGMA user_version')).user_version;
+      if (registrada === null) {
+        await db.cambiar('CREATE TABLE migraciones_ecoreport (version INTEGER PRIMARY KEY CHECK (version > 0)) STRICT');
+        if (version > 0) await db.cambiar('INSERT INTO migraciones_ecoreport (version) VALUES (?)', version);
+      }
       for (const migracion of MIGRACIONES) {
         if (version >= migracion.version) continue;
         await tx.executeMultiple(migracion.sql);
         if (migracion.version === 1) {
           await tx.batch(prepararCatalogo().map(([sql, ...args]) => ({ sql, args })));
         }
-        await db.cambiar(`PRAGMA user_version = ${migracion.version}`);
+        await db.cambiar('INSERT INTO migraciones_ecoreport (version) VALUES (?)', migracion.version);
       }
     });
   }
