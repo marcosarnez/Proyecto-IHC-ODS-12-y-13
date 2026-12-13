@@ -35,12 +35,12 @@ export function renderPerfilView({ onIngresar, onSalir, onActualizar }) {
       `}
     </section>
     ${usuario?.impacto?.depositos ? `
-      <section class="profile-card">
+      <section class="profile-card perfil-depositos">
         <h2 class="text-h2">Depósitos registrados</h2>
         <p class="text-body">${usuario.impacto.depositos} depósitos · ${usuario.impacto.kg.toFixed(2)} kg estimados · ${usuario.impacto.co2.toFixed(2)} kg de CO₂ estimados.</p>
       </section>
     ` : ''}
-    <section class="profile-card" aria-labelledby="titulo-favoritos">
+    <section class="profile-card perfil-favoritos" aria-labelledby="titulo-favoritos">
       <h2 class="text-h2 titulo-icono" id="titulo-favoritos">${icono('corazon')} Favoritos <span class="conteo">${favoritos.length}</span></h2>
       ${favoritos.length ? favoritos.map(punto => `
         <div class="perfil-fila">
@@ -51,7 +51,7 @@ export function renderPerfilView({ onIngresar, onSalir, onActualizar }) {
       `).join('') : '<p class="text-body">Guarda puntos desde el mapa para encontrarlos aquí.</p>'}
     </section>
     ${usuario ? `
-      <section class="profile-card" aria-labelledby="titulo-mis-reportes">
+      <section class="profile-card perfil-reportes" aria-labelledby="titulo-mis-reportes">
         <h2 class="text-h2" id="titulo-mis-reportes">Mis reportes <span class="conteo">${propios.length}</span></h2>
         ${propios.length ? propios.map(punto => `
           <div class="perfil-fila perfil-fila-reporte">
@@ -66,7 +66,7 @@ export function renderPerfilView({ onIngresar, onSalir, onActualizar }) {
       </section>
     ` : ''}
     ${legado.puntos.length || legado.favoritos.length ? `
-      <section class="profile-card">
+      <section class="profile-card perfil-importar">
         <h2 class="text-h2">Datos de la versión anterior</h2>
         <p class="text-body">Encontramos ${legado.puntos.length} reportes y ${legado.favoritos.length} favoritos de este navegador. Si son tuyos, puedes copiarlos a tu cuenta.</p>
         <button class="btn-secondary" type="button" data-importar>Importar mis datos locales</button>

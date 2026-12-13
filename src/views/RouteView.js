@@ -19,18 +19,20 @@ export function renderRouteView(punto, onLlegada) {
       <h1 class="text-h1">Cómo llegar</h1>
       <p>${textoHtml(punto.nombre)}</p>
     </div>
+    <div class="ruta-distribucion">
     <div class="map-card map-card-ruta">
       <div id="route-map" aria-label="Mapa del trayecto aproximado"></div>
       <p class="mapa-aviso" data-map-status hidden>El mapa base no está disponible. Puedes ver el origen y el destino.</p>
     </div>
-    <section class="detail-card">
-      <h2 class="text-h2">Trayecto desde Campus UCB Norte</h2>
+    <aside class="detail-card" aria-labelledby="resumen-trayecto">
+      <h2 class="text-h2" id="resumen-trayecto">Trayecto desde Campus UCB Norte</h2>
       <p class="text-body">${formatearDistancia(distancia)} en línea recta · ${formatearTiempo(minutos)} estimados.</p>
       <p class="text-caption">La línea del mapa sirve como referencia. El tiempo real depende de las calles y los accesos.</p>
-    </section>
     <div class="acciones">
       <button class="btn-primary" type="button" data-llegada>He llegado al punto</button>
       <a class="btn-secondary" href="#mapa">Cancelar ruta</a>
+    </div>
+    </aside>
     </div>
   `;
   const llegada = contenedor.querySelector('[data-llegada]');

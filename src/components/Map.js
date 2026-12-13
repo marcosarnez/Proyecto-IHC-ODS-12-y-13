@@ -23,6 +23,12 @@ function marcadorPunto(punto) {
   return L.marker([punto.lat, punto.lng], { icon: pin, title: punto.nombre, alt: punto.nombre });
 }
 
+export function centrarEnPunto(mapa, punto) {
+  const coordenadas = [punto.lat, punto.lng];
+  mapa.setView(coordenadas, 16);
+  marcadorPunto(punto).addTo(mapa);
+}
+
 export function actualizarPinesMapa(capa, puntos, onSelectPunto) {
   capa.clearLayers();
   for (const punto of puntos) {

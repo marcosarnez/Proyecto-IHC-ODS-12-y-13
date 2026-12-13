@@ -1,6 +1,5 @@
 import { createHash, createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { esCorreoUCBValido, normalizarCorreo } from '../shared/validacion.js';
-import { transaccion } from './db.js';
 import { ErrorHttp } from './errores.js';
 
 const DIEZ_MINUTOS = 10 * 60 * 1000;
@@ -13,10 +12,21 @@ const FUENTES_DEMO = {
   'compania.demo@ucb.edu.bo': 'Compañera de prueba'
 };
 
-export function configurarCorreo(env = process.env) {
+export function configurarCorreo(env = process.env, alojado = false) {
   const { ECOREPORT_RESEND_KEY: apiKey, ECOREPORT_MAIL_FROM: remitente, ECOREPORT_ORIGIN: origen } = env;
+  const secreto = env.ECOREPORT_AUTH_SECRET || env.TURSO_AUTH_TOKEN;
   if (!apiKey && !remitente) {
-    return { demo: true, origen: null, seguro: false, admins: new Set(['admin.demo@ucb.edu.bo']), entregar: () => {} };
+    const clave = alojado && env.ECOREPORT_DEMO_ACCESS?.length >= 16 ? env.ECOREPORT_DEMO_ACCESS : null;
+    return {
+      demo: true,
+      demoProtegida: alojado,
+      firmaClave: clave ? sha256(clave) : null,
+      secreto,
+      origen: null,
+      seguro: alojado,
+      admins: new Set(['admin.demo@ucb.edu.bo']),
+      entregar: () => {}
+    };
   }
   if (!apiKey || !remitente || !origen) {
     throw new Error('Configura ECOREPORT_RESEND_KEY, ECOREPORT_MAIL_FROM y ECOREPORT_ORIGIN para el correo real.');
@@ -27,6 +37,7 @@ export function configurarCorreo(env = process.env) {
   }
   return {
     demo: false,
+    secreto,
     origen: url.origin,
     seguro: url.protocol === 'https:',
     admins: new Set((env.ECOREPORT_ADMIN_EMAILS || '').split(',').map(normalizarCorreo).filter(esCorreoUCBValido)),
@@ -48,21 +59,21 @@ export function configurarCorreo(env = process.env) {
 }
 
 export function crearAutenticacion(db, correo, fechaActual = Date.now) {
-  const secreto = randomBytes(32);
+  const secreto = correo.secreto || randomBytes(32);
   const intentosEnvio = new Map();
   const firmaCodigo = (id, codigo) => createHmac('sha256', secreto).update(`${id}:${codigo}`).digest('hex');
   const tokenDe = (req) => {
     const cookie = req.headers.cookie || '';
     return new RegExp(`(?:^|;\\s*)${NOMBRE_COOKIE}=([A-Za-z0-9_-]{43})(?:;|$)`).exec(cookie)?.[1];
   };
-  const usuarioActual = (req) => {
+  const usuarioActual = async (req) => {
     const token = tokenDe(req);
     if (!token) return null;
-    const usuario = db.prepare(`
+    const usuario = await db.una(`
       SELECT usuarios.id, email, nombre, eco_puntos AS ecoPuntos
       FROM sesiones JOIN usuarios ON usuario_id = usuarios.id
       WHERE huella = ? AND expira_en > ?
-    `).get(sha256(token), fechaActual());
+    `, sha256(token), fechaActual());
     return usuario ? { ...usuario, rol: correo.admins.has(usuario.email) ? 'admin' : 'estudiante' } : null;
   };
   const cookieSesion = (valor, segundos) => {
@@ -71,6 +82,13 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
   };
 
   async function solicitar(datos, cliente) {
+    if (correo.demoProtegida) {
+      if (!correo.firmaClave) throw new ErrorHttp(503, 'El acceso de demostración está pendiente de configurar.');
+      const clave = typeof datos.claveDemo === 'string' ? datos.claveDemo.trim() : '';
+      if (!timingSafeEqual(Buffer.from(sha256(clave), 'hex'), Buffer.from(correo.firmaClave, 'hex'))) {
+        throw new ErrorHttp(403, 'Revisa la clave de la demo.', { claveDemo: 'Escribe la clave de acceso que te dio el equipo.' });
+      }
+    }
     const email = normalizarCorreo(datos.email);
     if (!esCorreoUCBValido(email)) {
       throw new ErrorHttp(422, 'Usa un correo con el dominio exacto @ucb.edu.bo.', { email: 'Escribe un correo válido @ucb.edu.bo.' });
@@ -81,10 +99,6 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     const nombre = correo.demo ? FUENTES_DEMO[email] : String(datos.nombre || '').trim();
     if (!nombre || nombre.length > 80) throw new ErrorHttp(422, 'Escribe un nombre de hasta 80 caracteres.', { nombre: 'Indica tu nombre.' });
     const fecha = fechaActual();
-    const anterior = db.prepare('SELECT emitido_en FROM codigos_acceso WHERE email = ?').get(email);
-    if (anterior && fecha - anterior.emitido_en < 45_000) {
-      throw new ErrorHttp(429, 'Espera 45 segundos antes de solicitar otro código.');
-    }
     for (const [ip, limite] of intentosEnvio) if (limite.hasta <= fecha) intentosEnvio.delete(ip);
     const limite = intentosEnvio.get(cliente) || { total: 0, hasta: fecha + DIEZ_MINUTOS };
     if (limite.total >= 15) throw new ErrorHttp(429, 'Has solicitado varios códigos. Intenta de nuevo más tarde.');
@@ -93,46 +107,52 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
 
     const id = randomUUID();
     const codigo = String(randomInt(0, 1_000_000)).padStart(6, '0');
-    db.prepare('DELETE FROM codigos_acceso WHERE expira_en <= ?').run(fecha);
-    db.prepare(`
+    await db.transaccion(async tx => {
+      const anterior = await tx.una('SELECT emitido_en FROM codigos_acceso WHERE email = ?', email);
+      if (anterior && fecha - anterior.emitido_en < 45_000) {
+        throw new ErrorHttp(429, 'Espera 45 segundos antes de solicitar otro código.');
+      }
+      await tx.cambiar('DELETE FROM codigos_acceso WHERE expira_en <= ?', fecha);
+      await tx.cambiar(`
       INSERT INTO codigos_acceso (id, email, nombre, huella, emitido_en, expira_en)
       VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT (email) DO UPDATE SET id=excluded.id, nombre=excluded.nombre, huella=excluded.huella,
         emitido_en=excluded.emitido_en, expira_en=excluded.expira_en, intentos=0
-    `).run(id, email, nombre, firmaCodigo(id, codigo), fecha, fecha + DIEZ_MINUTOS);
+      `, id, email, nombre, firmaCodigo(id, codigo), fecha, fecha + DIEZ_MINUTOS);
+    });
     try {
       await correo.entregar(email, codigo);
     } catch {
-      db.prepare('DELETE FROM codigos_acceso WHERE id = ?').run(id);
+      await db.cambiar('DELETE FROM codigos_acceso WHERE id = ?', id);
       throw new ErrorHttp(503, 'No pudimos enviar el código. Vuelve a intentarlo.');
     }
     return correo.demo ? { id, codigoDemo: codigo } : { id };
   }
 
-  function verificar(datos, req, res) {
+  async function verificar(datos, req, res) {
     if (typeof datos.id !== 'string' || typeof datos.codigo !== 'string' || !/^\d{6}$/.test(datos.codigo)) {
       throw new ErrorHttp(422, 'Escribe el código de seis dígitos.');
     }
     const fecha = fechaActual();
     const token = randomBytes(32).toString('base64url');
     const viejo = tokenDe(req);
-    const usuario = transaccion(db, () => {
-      const fila = db.prepare('SELECT * FROM codigos_acceso WHERE id = ?').get(datos.id);
+    const usuario = await db.transaccion(async tx => {
+      const fila = await tx.una('SELECT * FROM codigos_acceso WHERE id = ?', datos.id);
       if (!fila || fila.expira_en <= fecha || fila.intentos >= 5) return null;
       const huella = firmaCodigo(fila.id, datos.codigo);
       if (!timingSafeEqual(Buffer.from(fila.huella, 'hex'), Buffer.from(huella, 'hex'))) {
-        db.prepare('UPDATE codigos_acceso SET intentos = intentos + 1 WHERE id = ?').run(fila.id);
+        await tx.cambiar('UPDATE codigos_acceso SET intentos = intentos + 1 WHERE id = ?', fila.id);
         return null;
       }
-      db.prepare('DELETE FROM codigos_acceso WHERE id = ?').run(fila.id);
-      const perfil = db.prepare(`
+      await tx.cambiar('DELETE FROM codigos_acceso WHERE id = ?', fila.id);
+      const perfil = await tx.una(`
         INSERT INTO usuarios (email, nombre, correo_verificado_en) VALUES (?, ?, ?)
         ON CONFLICT (email) DO UPDATE SET nombre = excluded.nombre, correo_verificado_en = excluded.correo_verificado_en
         RETURNING id, nombre, email, eco_puntos AS ecoPuntos
-      `).get(fila.email, fila.nombre, new Date(fecha).toISOString());
-      db.prepare('DELETE FROM sesiones WHERE expira_en <= ?').run(fecha);
-      if (viejo) db.prepare('DELETE FROM sesiones WHERE huella = ?').run(sha256(viejo));
-      db.prepare('INSERT INTO sesiones (huella, usuario_id, expira_en) VALUES (?, ?, ?)').run(sha256(token), perfil.id, fecha + SESION_MS);
+      `, fila.email, fila.nombre, new Date(fecha).toISOString());
+      await tx.cambiar('DELETE FROM sesiones WHERE expira_en <= ?', fecha);
+      if (viejo) await tx.cambiar('DELETE FROM sesiones WHERE huella = ?', sha256(viejo));
+      await tx.cambiar('INSERT INTO sesiones (huella, usuario_id, expira_en) VALUES (?, ?, ?)', sha256(token), perfil.id, fecha + SESION_MS);
       return perfil;
     });
     if (!usuario) throw new ErrorHttp(422, 'El código es incorrecto, venció o agotó sus intentos. Solicita otro si lo necesitas.');
@@ -140,9 +160,9 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     return { ...usuario, rol: correo.admins.has(usuario.email) ? 'admin' : 'estudiante' };
   }
 
-  function salir(req, res) {
+  async function salir(req, res) {
     const token = tokenDe(req);
-    if (token) db.prepare('DELETE FROM sesiones WHERE huella = ?').run(sha256(token));
+    if (token) await db.cambiar('DELETE FROM sesiones WHERE huella = ?', sha256(token));
     res.setHeader('Set-Cookie', cookieSesion('', 0));
   }
 

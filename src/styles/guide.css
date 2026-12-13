@@ -10,3 +10,9 @@
 .guide-accordion-item { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); }
 .guide-accordion-item summary { padding: 11px 12px; cursor: pointer; font-weight: 650; min-height: 44px; }
 .guide-accordion-item p { padding: 0 12px 12px; }
+
+@media (min-width: 1050px) {
+  .guide-view-container { width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .guide-view-container > .page-heading { grid-column: 1 / -1; }
+  .guide-view-container > .guide-card:first-of-type { background: #eaf3e8; border-color: #c9dccd; }
+}

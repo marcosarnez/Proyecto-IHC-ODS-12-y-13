@@ -5,8 +5,9 @@ import { existsSync, mkdtempSync, rmdirSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { createClient } from '@libsql/client';
 import { crearApi } from '../server/api.js';
-import { abrirBase } from '../server/db.js';
+import { abrirBase, conectarTurso } from '../server/db.js';
 import { esCorreoUCBValido } from '../shared/validacion.js';
 
 async function iniciar(opciones = {}) {
@@ -172,4 +173,29 @@ test('modo de correo real entrega al adaptador y omite el código en la respuest
   const sesion = await app.pedir('/auth/verificar', 'POST', { id: solicitado.datos.id, codigo: correoEntregado.codigo });
   assert.match(sesion.cookie, /Secure/);
   assert.equal(sesion.datos.usuario.rol, 'admin');
+});
+
+test('el contrato de Turso inicializa el catálogo y protege la demo alojada', async t => {
+  const db = await conectarTurso(createClient({ url: ':memory:' }));
+  const env = { ECOREPORT_DEMO_ACCESS: 'clave-ficticia-para-pruebas', TURSO_AUTH_TOKEN: 'firma-ficticia-de-prueba' };
+  const opciones = { db: { ...db, close: () => {} }, alojado: true, env };
+  const emisor = await iniciar(opciones);
+  const verificador = await iniciar(opciones);
+  t.after(async () => {
+    await Promise.all([emisor.cerrar(), verificador.cerrar()]);
+    db.close();
+  });
+  assert.equal((await emisor.pedir('/puntos')).datos.puntos.length, 6);
+  assert.equal((await emisor.pedir('/sesion')).datos.demoProtegida, true);
+  const cuenta = { email: 'admin.demo@ucb.edu.bo', nombre: 'Administrador de prueba' };
+  assert.equal((await emisor.pedir('/auth/codigo', 'POST', cuenta)).estado, 403);
+  const respuesta = await emisor.pedir('/auth/codigo', 'POST', { ...cuenta, claveDemo: env.ECOREPORT_DEMO_ACCESS });
+  assert.equal(respuesta.estado, 201);
+  const sesion = await verificador.pedir('/auth/verificar', 'POST', { id: respuesta.datos.id, codigo: respuesta.datos.codigoDemo });
+  assert.equal(sesion.datos.usuario.rol, 'admin');
+  assert.match(sesion.cookie, /Secure/);
+  const cookie = sesion.cookie.split(';')[0];
+  const alta = await verificador.pedir('/puntos', 'POST', { ...informe, desdePanel: true }, cookie);
+  assert.equal(alta.estado, 201);
+  assert.equal((await emisor.pedir('/puntos')).datos.puntos.length, 7);
 });

@@ -44,6 +44,23 @@
 .foto-reporte { display: block; max-width: 100%; max-height: 180px; margin: 8px 0; border-radius: 8px; }
 .form-acciones { margin-top: 4px; }
 
+@media (min-width: 1050px) {
+  .report-view-container:not(.reporte-admin) { width: 100%; }
+  .report-view-container:not(.reporte-admin) > .formulario {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    grid-template-areas: "ubicacion informacion" "materiales evidencia" "error error" "pie pie";
+    column-gap: 18px;
+    row-gap: 12px;
+  }
+  .reporte-ubicacion { grid-area: ubicacion; }
+  .reporte-materiales { grid-area: materiales; background: #f5faf1; }
+  .reporte-informacion { grid-area: informacion; }
+  .reporte-evidencia { grid-area: evidencia; background: #f5faf1; }
+  .report-view-container [data-error-general] { grid-area: error; }
+  .form-acciones { grid-area: pie; }
+  .report-view-container .form-section { padding: 15px 19px 20px; }
+}
+
 @media (max-width: 530px) {
   .materials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-section { padding-inline: 12px; }

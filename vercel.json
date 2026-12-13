@@ -1,5 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite"
+  "framework": "vite",
+  "regions": ["iad1"],
+  "functions": {
+    "api/ecoreport.js": { "includeFiles": "server/*.sql", "maxDuration": 20 }
+  },
+  "rewrites": [
+    { "source": "/api/:endpoint*", "destination": "/api/ecoreport?endpoint=:endpoint*" }
+  ]
 }

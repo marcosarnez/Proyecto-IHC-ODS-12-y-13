@@ -1,7 +1,8 @@
 import 'leaflet/dist/leaflet.css';
 import './styles/main.css';
-import { renderHeader } from './components/Header.js';
+import { renderHeader, renderMarca } from './components/Header.js';
 import { renderBottomNav } from './components/BottomNav.js';
+import { icono } from './components/Iconos.js';
 import { mostrarLogin } from './components/LoginModal.js';
 import { mostrarToast } from './components/Toast.js';
 import { router } from './router.js';
@@ -12,17 +13,23 @@ import { renderGuiaView } from './views/GuiaView.js';
 import { renderPerfilView } from './views/PerfilView.js';
 import { renderReportView } from './views/ReportView.js';
 import { mostrarReportePublicado } from './views/SuccessModal.js';
-import { cargarSesion, cerrarSesion, getSesionActual } from './services/authService.js';
+import { cargarSesion, cerrarSesion, getSesionActual, modoDemo } from './services/authService.js';
 import { cargarFavoritos, cargarPuntos, getPuntos, guardarPunto } from './utils/storage.js';
 
 const root = document.getElementById('app');
 root.innerHTML = `
   <div class="app-container">
-    <div id="header-container"></div>
-    <main class="app-main" id="main-view-content">
-      <p class="estado-lista" role="status">Cargando EcoReport…</p>
-    </main>
-    <div id="nav-container"></div>
+    <aside class="app-rail">
+      <a class="brand-section rail-marca" href="#mapa" aria-label="EcoReport, mapa">${renderMarca()}</a>
+      <div id="nav-container"></div>
+      <a class="nav-item rail-admin" href="/admin/">${icono('lista')} Administración web</a>
+    </aside>
+    <div class="app-workspace">
+      <div id="header-container"></div>
+      <main class="app-main" id="main-view-content">
+        <p class="estado-lista" role="status">Cargando EcoReport…</p>
+      </main>
+    </div>
   </div>
 `;
 const principal = root.querySelector('main');
@@ -47,7 +54,7 @@ function ingresar() {
   mostrarLogin(async () => {
     await sincronizarDatos();
     router.actualizar();
-    mostrarToast('Sesión iniciada. Correo UCB verificado.');
+    mostrarToast(modoDemo() ? 'Sesión de demostración iniciada.' : 'Sesión iniciada. Correo UCB verificado.');
   });
 }
 
@@ -92,6 +99,7 @@ function renderizarVista(ruta, { puntoId }) {
   desmontar?.();
   desmontar = undefined;
   principal.replaceChildren();
+  principal.dataset.vista = ruta;
   renderizarEncabezado();
   const tab = { detalle: 'mapa', ruta: 'mapa', editar: 'perfil' }[ruta] || ruta;
   nav.innerHTML = renderBottomNav(tab);

@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "EcoReport — Mapa colaborativo de reciclaje del Campus UCB, ODS 12 y 13",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,6 +16,7 @@
     "db:inspeccionar": "node scripts/inspeccionar-db.js"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {

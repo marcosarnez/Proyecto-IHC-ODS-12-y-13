@@ -1,7 +1,8 @@
-import { ESTADOS, MATERIALES, MAX_FOTO_BYTES, TIPOS_FOTO } from '../../shared/catalogo.js';
+import { ESTADOS, MATERIALES, TIPOS_FOTO } from '../../shared/catalogo.js';
 import { COORD_UCB } from '../utils/geo.js';
 import { icono } from '../components/Iconos.js';
 import { aplicarErroresVisuales, validarFormularioReporte } from '../services/validationService.js';
+import { limiteFoto } from '../services/authService.js';
 import { textoHtml } from '../utils/dom.js';
 
 const leerFoto = (archivo) => new Promise((resolver, rechazar) => {
@@ -13,7 +14,9 @@ const leerFoto = (archivo) => new Promise((resolver, rechazar) => {
 
 export function renderReportView(onGuardar, onVolver, { punto, admin = false } = {}) {
   const contenedor = document.createElement('section');
-  contenedor.className = 'report-view-container';
+  const maxFoto = limiteFoto();
+  const megabytes = maxFoto / (1024 * 1024);
+  contenedor.className = admin ? 'report-view-container reporte-admin' : 'report-view-container';
   const titulo = punto ? 'Editar punto' : admin ? 'Nuevo punto' : 'Reportar punto';
   const accion = punto ? 'Guardar cambios' : admin ? 'Crear punto' : 'Publicar reporte';
   contenedor.innerHTML = `
@@ -23,7 +26,7 @@ export function renderReportView(onGuardar, onVolver, { punto, admin = false } =
       ${!punto && !admin ? '<p>Agrega un contenedor al mapa de la comunidad.</p>' : ''}
     </div>
     <form id="form-reportar-punto" class="formulario" novalidate>
-      <fieldset class="form-section">
+      <fieldset class="form-section reporte-ubicacion">
         <legend>Ubicación del contenedor</legend>
         <div class="formulario">
           <label class="form-label" for="report-nombre">Nombre del punto</label>
@@ -50,7 +53,7 @@ export function renderReportView(onGuardar, onVolver, { punto, admin = false } =
           <span class="form-error-msg" data-error="coordenadas" id="error-coordenadas"></span>
         </div>
       </fieldset>
-      <fieldset class="form-section">
+      <fieldset class="form-section reporte-materiales">
         <legend>Materiales aceptados</legend>
         <div class="materials-grid">
           ${MATERIALES.map(({ id, nombre }, indice) => `
@@ -62,7 +65,7 @@ export function renderReportView(onGuardar, onVolver, { punto, admin = false } =
         </div>
         <span class="form-error-msg" data-error="materiales" id="error-materiales"></span>
       </fieldset>
-      <fieldset class="form-section">
+      <fieldset class="form-section reporte-informacion">
         <legend>Información del punto</legend>
         <div class="formulario">
           <label class="form-label" for="report-estado">Condición del contenedor</label>
@@ -82,11 +85,11 @@ export function renderReportView(onGuardar, onVolver, { punto, admin = false } =
           ` : ''}
         </div>
       </fieldset>
-      <fieldset class="form-section">
+      <fieldset class="form-section reporte-evidencia">
         <legend>Foto del contenedor (opcional)</legend>
         <label class="sr-only" for="report-foto">Seleccionar foto</label>
         <input class="form-input input-foto" id="report-foto" type="file" accept="image/jpeg,image/png,image/webp" data-campo="foto" aria-describedby="foto-ayuda error-foto" />
-        <p class="text-caption" id="foto-ayuda">JPG, PNG o WebP de hasta 5 MB. La foto se verá en el mapa.</p>
+        <p class="text-caption" id="foto-ayuda">JPG, PNG o WebP de hasta ${megabytes} MB. La foto se verá en el mapa.</p>
         <span class="form-error-msg" data-error="foto" id="error-foto" role="alert"></span>
         <img class="foto-reporte" data-foto-preview alt="Vista previa del contenedor" hidden />
         <button class="btn-secondary" type="button" data-quitar-foto hidden>Quitar foto</button>
@@ -163,7 +166,7 @@ export function renderReportView(onGuardar, onVolver, { punto, admin = false } =
     error.textContent = '';
     leyendoFoto = botonGuardar.disabled = true;
     try {
-      if (!TIPOS_FOTO.includes(archivo.type) || archivo.size > MAX_FOTO_BYTES) throw new Error('Selecciona JPG, PNG o WebP de hasta 5 MB.');
+      if (!TIPOS_FOTO.includes(archivo.type) || archivo.size > maxFoto) throw new Error(`Selecciona JPG, PNG o WebP de hasta ${megabytes} MB.`);
       const nuevaFoto = await leerFoto(archivo);
       if (revision !== revisionFoto) return;
       foto = nuevaFoto;
