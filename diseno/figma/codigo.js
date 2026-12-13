@@ -39,11 +39,12 @@ function pantalla(id, nombre, ancho, alto, dibujar) {
       texto('50 EcoPuntos', 290, 23, 12, 700, C.dorado);
     } else boton('Ingresar', 280, 9, 92, 'acceso', false);
   };
-  const nav = activa => {
+  const nav = (activa, sesion = false) => {
     caja(0, 780, 390, 64, C.blanco, C.borde, 0);
     [['Mapa', 'mapa'], ['Reportar', 'reporte'], ['Guía', 'guia'], ['Perfil', 'perfil']].forEach(([nombreTab, clave], i) => {
       const x = 9 + 95 * i;
-      caja(x, 787, 88, 46, activa === clave ? C.suave : C.blanco, null, 8, clave);
+      const destino = !sesion && ['reporte', 'perfil'].includes(clave) ? 'acceso' : clave;
+      caja(x, 787, 88, 46, activa === clave ? C.suave : C.blanco, null, 8, destino);
       texto(nombreTab, x + 12, 802, 13, activa === clave ? 700 : 400, C.institucional);
     });
   };
@@ -169,7 +170,7 @@ pantalla('reporte', 'Reporte comunitario', 390, 844, ({ caja, texto, boton, head
   texto('Indica los datos del contenedor para guardar.', 20, 614, 13, 400, C.tenue);
   boton('Publicar reporte', 18, 657, 170, 'publicado');
   boton('Cancelar', 198, 657, 111, 'mapa', false);
-  nav('reporte');
+  nav('reporte', true);
 });
 
 pantalla('publicado', 'Confirmación de publicación', 390, 844, ({ caja, texto, icono, boton, header, nav }) => {
@@ -185,7 +186,7 @@ pantalla('publicado', 'Confirmación de publicación', 390, 844, ({ caja, texto,
   texto('+50 EcoPuntos', 68, 337, 13, 700, C.dorado);
   boton('Ver punto', 37, 399, 116, 'detalle');
   boton('Volver al mapa', 162, 399, 145, 'mapa', false);
-  nav('reporte');
+  nav('reporte', true);
 });
 
 pantalla('perfil', 'Perfil y favoritos', 390, 844, ({ caja, texto, icono, boton, header, nav }) => {
@@ -206,7 +207,7 @@ pantalla('perfil', 'Perfil y favoritos', 390, 844, ({ caja, texto, icono, boton,
   texto('Punto Defensa PET', 34, 531, 14, 700);
   boton('Editar', 34, 561, 84, 'reporte', false);
   boton('Administración web', 18, 656, 184, 'admin', false);
-  nav('perfil');
+  nav('perfil', true);
 });
 
 pantalla('salida', 'Mapa tras cerrar sesión', 390, 844, ({ caja, texto, boton, header, nav }) => {
@@ -335,10 +336,22 @@ async function crearPrototipo(figma) {
   const extra = disponibles.some(({ fontName }) => fontName.family === 'Inter' && fontName.style === 'Extra Bold');
   const estilos = { 400: 'Regular', 700: 'Bold', 800: extra ? 'Extra Bold' : 'Bold' };
   await Promise.all([...new Set(Object.values(estilos))].map(style => figma.loadFontAsync({ family: 'Inter', style })));
+  const original = figma.currentPage;
   const pagina = figma.createPage();
   pagina.name = 'EcoReport · Defensa';
-  pagina.setPluginData('proyecto', sello);
   await figma.setCurrentPageAsync(pagina);
+  try {
+    await dibujarPrototipo(figma, pagina, estilos);
+    pagina.setPluginData('proyecto', sello);
+  } catch (error) {
+    await figma.setCurrentPageAsync(original);
+    pagina.remove();
+    throw error;
+  }
+  figma.closePlugin('Se crearon los flujos de EcoReport en una página nueva.');
+}
+
+async function dibujarPrototipo(figma, pagina, estilos) {
   const marcos = new Map();
   const enlaces = [];
   for (const [i, pantalla] of pantallas.entries()) {
@@ -392,7 +405,6 @@ async function crearPrototipo(figma) {
   ];
   pagina.selection = [marcos.get('mapa')];
   figma.viewport.scrollAndZoomIntoView([...marcos.values()]);
-  figma.closePlugin('Se crearon los flujos de EcoReport en una página nueva.');
 }
 
 if (typeof figma === 'undefined') {
