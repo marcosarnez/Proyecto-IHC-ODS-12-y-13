@@ -1,141 +1,109 @@
-/**
- * Capa de persistencia en LocalStorage para EcoMapa
- * Aplica Principio de Responsabilidad Única (SOLID) aislando el acceso al almacenamiento.
- */
+import catalogo from '../data/puntos.json';
+import { solicitarApi } from '../services/api.js';
+import { actualizarSaldo, getSesionActual } from '../services/authService.js';
 
-import puntosIniciales from '../data/puntos.json';
-import { USUARIO_DEFAULT } from '../data/tipos.js';
+const LEGADO_PUNTOS = 'ecomapa_puntos_v2';
+const LEGADO_FAVORITOS = 'ecomapa_favoritos_v2';
+const INVITADO_FAVORITOS = 'ecoreport_favoritos_invitado';
+const LEGADO_IMPORTADO = 'ecoreport_puntos_importados';
+let puntos = catalogo;
+let favoritos = [];
 
-const CLAVES = {
-  PUNTOS: 'ecomapa_puntos_v2',
-  FAVORITOS: 'ecomapa_favoritos_v2',
-  USUARIO: 'ecomapa_usuario_v2'
-};
-
-/**
- * Obtiene la lista completa de puntos de acopio (iniciales + reportados)
- * @returns {Array<Object>}
- */
-export function getPuntos() {
+function leerLista(clave) {
   try {
-    const raw = localStorage.getItem(CLAVES.PUNTOS);
-    if (!raw) {
-      localStorage.setItem(CLAVES.PUNTOS, JSON.stringify(puntosIniciales));
-      return puntosIniciales;
-    }
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error('Error al leer puntos de localStorage, usando base inicial:', err);
-    return puntosIniciales;
-  }
-}
-
-/**
- * Agrega un nuevo punto reportado por la comunidad universitaria
- * @param {Object} nuevoPunto 
- * @returns {Array<Object>} Lista actualizada de puntos
- */
-export function guardarNuevoPunto(nuevoPunto) {
-  try {
-    const puntos = getPuntos();
-    const puntoCompleto = {
-      id: `pto-usr-${Date.now()}`,
-      abierto: true,
-      verificadoUCB: false,
-      capacidad: '10%',
-      estado: 'operativo',
-      fechaRegistro: new Date().toISOString(),
-      ...nuevoPunto
-    };
-    const actualizados = [puntoCompleto, ...puntos];
-    localStorage.setItem(CLAVES.PUNTOS, JSON.stringify(actualizados));
-    return actualizados;
-  } catch (err) {
-    console.error('Error al guardar nuevo punto en localStorage:', err);
-    return getPuntos();
-  }
-}
-
-/**
- * Obtiene los IDs de los puntos marcados como favoritos
- * @returns {Array<string>}
- */
-export function getFavoritos() {
-  try {
-    const raw = localStorage.getItem(CLAVES.FAVORITOS);
-    return raw ? JSON.parse(raw) : ['pto-01', 'pto-02']; // Favoritos iniciales sugeridos
-  } catch (err) {
-    console.error('Error al leer favoritos:', err);
+    const valor = JSON.parse(localStorage.getItem(clave));
+    return Array.isArray(valor) ? valor : [];
+  } catch {
     return [];
   }
 }
 
-/**
- * Alterna el estado de favorito de un punto
- * @param {string} puntoId 
- * @returns {boolean} true si ahora es favorito, false si se removió
- */
-export function toggleFavorito(puntoId) {
-  try {
-    const favs = getFavoritos();
-    const index = favs.indexOf(puntoId);
-    let nuevoEstado = false;
+export const getPuntos = () => puntos;
+export const getFavoritos = () => favoritos;
+export const esFavorito = (id) => favoritos.includes(id);
 
-    if (index >= 0) {
-      favs.splice(index, 1);
-      nuevoEstado = false;
-    } else {
-      favs.push(puntoId);
-      nuevoEstado = true;
+export async function cargarPuntos() {
+  const { puntos: lista } = await solicitarApi('/puntos');
+  puntos = lista;
+}
+
+export async function cargarFavoritos() {
+  favoritos = [];
+  const usuario = getSesionActual();
+  const lista = usuario ? (await solicitarApi('/favoritos')).favoritos : leerLista(INVITADO_FAVORITOS);
+  if (getSesionActual() === usuario) favoritos = lista;
+}
+
+function reemplazarPunto(punto) {
+  puntos = [punto, ...puntos.filter(fila => fila.id !== punto.id)];
+}
+
+export async function guardarPunto(datos, id) {
+  if (id) {
+    const { punto } = await solicitarApi(`/puntos/${id}`, 'PATCH', datos);
+    reemplazarPunto(punto);
+    return { punto };
+  }
+  const resultado = await solicitarApi('/puntos', 'POST', datos);
+  reemplazarPunto(resultado.punto);
+  actualizarSaldo(resultado.ecoPuntos);
+  return resultado;
+}
+
+export async function eliminarPunto({ id, version }) {
+  const { ecoPuntos } = await solicitarApi(`/puntos/${id}`, 'DELETE', { version });
+  puntos = puntos.filter(punto => punto.id !== id);
+  favoritos = favoritos.filter(favorito => favorito !== id);
+  actualizarSaldo(ecoPuntos);
+}
+
+export async function cambiarFavorito(id, guardado) {
+  const usuario = getSesionActual();
+  if (usuario) await solicitarApi(`/puntos/${id}/favorito`, 'PUT', { guardado });
+  if (getSesionActual() !== usuario) return;
+  const lista = [...new Set(guardado ? [...favoritos, id] : favoritos.filter(valor => valor !== id))];
+  if (!usuario) localStorage.setItem(INVITADO_FAVORITOS, JSON.stringify(lista));
+  favoritos = lista;
+}
+
+export async function registrarLlegada(id) {
+  const resultado = await solicitarApi(`/puntos/${id}/llegada`, 'POST');
+  actualizarSaldo(resultado.ecoPuntos);
+  return resultado.premio;
+}
+
+export function datosLegados() {
+  const importados = new Map(leerLista(LEGADO_IMPORTADO));
+  return {
+    puntos: leerLista(LEGADO_PUNTOS).filter(punto => /^pto-usr-\d{1,16}$/.test(punto?.id) && !importados.has(punto.id)),
+    favoritos: leerLista(LEGADO_FAVORITOS)
+      .map(id => importados.get(id) || id)
+      .filter(id => puntos.some(punto => punto.id === id) && !favoritos.includes(id))
+  };
+}
+
+export async function importarDatosLocales() {
+  const legado = datosLegados();
+  const importados = new Map(leerLista(LEGADO_IMPORTADO));
+  const omitidos = [];
+  let guardados = 0;
+  for (const punto of legado.puntos) {
+    try {
+      const { punto: nuevo } = await guardarPunto({
+        nombre: punto.nombre, direccion: punto.direccion, materiales: punto.materiales,
+        lat: punto.lat, lng: punto.lng, estado: punto.estado, horario: punto.horario,
+        detalles: punto.detalles, foto: punto.foto || undefined, solicitud: `legacy-${punto.id}`
+      });
+      importados.set(punto.id, nuevo.id);
+      localStorage.setItem(LEGADO_IMPORTADO, JSON.stringify([...importados]));
+      guardados++;
+    } catch (error) {
+      if (error.estado !== 422 && error.estado !== 404) throw error;
+      omitidos.push(punto.nombre || punto.id);
     }
-
-    localStorage.setItem(CLAVES.FAVORITOS, JSON.stringify(favs));
-    return nuevoEstado;
-  } catch (err) {
-    console.error('Error al actualizar favorito:', err);
-    return false;
   }
-}
-
-/**
- * Verifica si un punto específico es favorito
- * @param {string} puntoId 
- * @returns {boolean}
- */
-export function esFavorito(puntoId) {
-  return getFavoritos().includes(puntoId);
-}
-
-/**
- * Obtiene los datos del usuario activo
- * @returns {Object}
- */
-export function getUsuario() {
-  try {
-    const raw = localStorage.getItem(CLAVES.USUARIO);
-    if (!raw) {
-      localStorage.setItem(CLAVES.USUARIO, JSON.stringify(USUARIO_DEFAULT));
-      return USUARIO_DEFAULT;
-    }
-    return JSON.parse(raw);
-  } catch (err) {
-    return USUARIO_DEFAULT;
-  }
-}
-
-/**
- * Adjudica EcoPuntos al usuario actual tras un reporte o acción ecológica
- * @param {number} puntosASumar 
- * @returns {Object} Usuario actualizado
- */
-export function sumarEcoPuntos(puntosASumar = 50) {
-  try {
-    const usr = getUsuario();
-    usr.ecoPuntos = (usr.ecoPuntos || 0) + puntosASumar;
-    localStorage.setItem(CLAVES.USUARIO, JSON.stringify(usr));
-    return usr;
-  } catch (err) {
-    console.error('Error al sumar EcoPuntos:', err);
-    return USUARIO_DEFAULT;
-  }
+  const idsFavoritos = [...new Set(leerLista(LEGADO_FAVORITOS).map(id => importados.get(id) || id))]
+    .filter(id => puntos.some(punto => punto.id === id) && !esFavorito(id));
+  for (const id of idsFavoritos) await cambiarFavorito(id, true);
+  return { guardados, favoritos: idsFavoritos.length, omitidos };
 }

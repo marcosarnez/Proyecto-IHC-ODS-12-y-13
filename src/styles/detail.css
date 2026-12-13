@@ -1,140 +1,40 @@
-/* Estilos para la Ficha de Detalle del Punto de Acopio (Hi-Fi 02) */
-
-.detail-view-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.detail-header-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  box-shadow: var(--shadow-sm);
-}
-
-.detail-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-secondary);
-}
-
-.detail-address {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.detail-badges-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-
-.badge-pill {
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.badge-pill.status-active {
-  background-color: #E6F4EA;
-  color: #137333;
-}
-
-.badge-pill.ucb-verified {
-  background-color: #EBF0F7;
-  color: #1B365D;
-  border: 1px solid rgba(27, 54, 93, 0.2);
-}
-
-/* Barra de Capacidad */
-.capacity-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.capacity-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.progress-bar-bg {
-  width: 100%;
-  height: 8px;
-  background-color: var(--bg-subtle);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  border-radius: var(--radius-full);
-  transition: width 0.4s ease;
-}
-
-/* Materiales admitidos con verificación */
-.detail-materials-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.material-check-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--bg-subtle);
-}
-
-.material-check-item:last-child {
-  border-bottom: none;
-}
-
-.check-icon {
-  width: 18px;
-  height: 18px;
-  background-color: #E6F4EA;
-  color: #137333;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* Botones de acción inferior */
-.detail-actions-row {
+.detail-view-container, .route-view-container {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
+  gap: 16px;
+  width: min(100%, 800px);
+  margin: 0 auto;
+}
+.detail-view-container .text-h1 { overflow-wrap: anywhere; }
+.detail-card {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  padding: 18px;
+}
+.detail-info { display: flex; flex-wrap: wrap; gap: 7px; }
+.lista-materiales { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; }
+.lista-materiales li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 7px;
+  font-size: .9rem;
+}
+.lista-materiales .icono { color: var(--color-primary); margin-top: 3px; }
+.lista-materiales li span { grid-column: 2; color: var(--text-muted); font-size: .82rem; }
+.foto-detalle { width: 100%; height: min(260px, 50vw); object-fit: contain; background: var(--bg-card); border-radius: 12px; }
+
+.detalle-distribucion, .detalle-informacion, .ruta-distribucion { display: grid; gap: 14px; }
+.detalle-ubicacion { background: #eaf3e8; border-color: #cadccd; align-content: start; }
+.detalle-mini-mapa { height: clamp(225px, 32vh, 380px); }
+.detalle-mapa-lienzo { width: 100%; height: 100%; background: transparent; }
+.ruta-distribucion > aside { background: #eaf3e8; align-content: start; }
+
+@media (min-width: 1050px) {
+  .detail-view-container, .route-view-container { width: 100%; }
+  .detalle-distribucion { grid-template-columns: minmax(0, 1.08fr) minmax(300px, 1fr); align-items: start; }
+  .detalle-mini-mapa { height: clamp(290px, 38vh, 510px); }
+  .ruta-distribucion { grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr); }
+  .ruta-distribucion .map-card-ruta { height: clamp(450px, 61svh, 690px); }
 }

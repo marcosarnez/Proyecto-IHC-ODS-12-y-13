@@ -1,145 +1,77 @@
-# 🗺️ EcoMapa — Mapeo Colaborativo y Reciclaje Urbano
-> **Materia:** Interacción Humano-Computador (IHC)  
-> **Universidad:** Universidad Católica Boliviana "San Pablo" (UCB) — Sede Santa Cruz  
-> **Semestre:** 2-2026  
-> **Equipo:** Marcos Arnez Pocomani & Emanuel Justiniano  
-> **Alineación:** ODS 12 (Producción y Consumo Responsables) y ODS 13 (Acción por el Clima)  
-> **Repositorio Oficial:** [https://github.com/marcosarnez/Proyecto-IHC-ODS-12-y-13](https://github.com/marcosarnez/Proyecto-IHC-ODS-12-y-13)
+# EcoReport · Mapa colaborativo de reciclaje
 
----
+Proyecto de Interacción Humano-Computador de la Universidad Católica Boliviana «San Pablo», sede Santa Cruz. Marcos Arnez Pocomani y Emanuel Justiniano · 2-2026 · ODS 12 y 13.
 
-## 📖 Descripción del Proyecto
-**EcoMapa** es una aplicación web interactiva y responsive desarrollada bajo los principios de la **Interacción Humano-Computador (IHC)** y las **Heurísticas de Usabilidad de Jakob Nielsen**. Permite a los estudiantes y vecinos del campus UCB Santa Cruz (Campus Norte Km 9 / Zona Norte):
-1. **Localizar en tiempo real** puntos de acopio clasificados (Plástico PET, Vidrio, Papel/Cartón, Pilas/RAEE y Metales) sobre un mapa cartográfico interactivo de Leaflet.js.
-2. **Filtrar por tipo de residuo y buscar por texto** mediante chips táctiles dinámicos y buscador predictivo.
-3. **Ficha de detalle completa** con horarios de atención verificados, capacidad del contenedor y guía de separación.
-4. **Asistente de navegación peatonal guiada** con cálculo geodésico exacto (Fórmula de Haversine), estimación de tiempo de caminata a pie y trazado de polilínea visual en el mapa.
-5. **Reportar nuevos contenedores comunitarios** con detección satelital por GPS, selector de condición y subida de fotografía de respaldo con previsualización en miniatura.
-6. **Validación preventiva (Heurística Nielsen H6)** que impide reportes erróneos o fuera de la geocerca de Santa Cruz.
-7. **Autenticación institucional simulada** con correo `@ucb.edu.bo` para garantizar la veracidad de los datos.
-8. **Gamificación y Educación:** Saldo dinámico de EcoPuntos, insignias universitarias y calculadora de huella ecológica (CO₂ evitado y kg reciclados).
+EcoReport, llamado EcoMapa en el informe de investigación, permite encontrar puntos de acopio cerca del Campus UCB Norte, filtrar por material, consultar el detalle y registrar nuevos puntos. El panel web administra el mismo catálogo que usa el mapa.
 
----
+| Enlaces de la entrega | Acceso |
+| --- | --- |
+| Aplicación para computadora y celular | [EcoReport en Vercel](https://proyecto-ihc-ods-12-y-13.vercel.app/) |
+| Administración | [Panel de EcoReport](https://proyecto-ihc-ods-12-y-13.vercel.app/admin/) |
+| Prototipo interactivo | [Computadora](https://www.figma.com/proto/qg2UK9hoL5fRxozU6JLpLY/EcoMapa-%E2%80%94-Segunda-entrega?node-id=91-553&scaling=contain&content-scaling=fixed&page-id=91%3A2&starting-point-node-id=91%3A553) · [Celular y administración web](https://www.figma.com/proto/qg2UK9hoL5fRxozU6JLpLY/EcoMapa-%E2%80%94-Segunda-entrega?node-id=84-546&scaling=min-zoom&content-scaling=fixed&page-id=83%3A2&starting-point-node-id=84%3A546&show-proto-sidebar=1) |
 
-## 🚀 Ejecución en Local (Localhost)
+En computadora, el mapa y la lista comparten el ancho disponible al lado de una barra de navegación fija. En celular se apilan y la navegación queda abajo.
 
-### Requisitos Previos
-* **Node.js** (versión 18 o superior).
-* **NPM** (incluido con Node).
+## Ejecutar la demo
 
-### Pasos para Ejecutar
+Requiere Node.js 22.18 o superior. El proyecto se verificó con Node.js 24.
+
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/marcosarnez/Proyecto-IHC-ODS-12-y-13.git
-cd "Proyecto-IHC-ODS-12-y-13"
-
-# 2. Instalar dependencias
-npm install
-
-# 3. Iniciar el servidor local de desarrollo
+npm ci
 npm run dev
 ```
 
-Abre en tu navegador:  
-👉 **`http://localhost:5173`**
+| Pantalla | Dirección local |
+| --- | --- |
+| Mapa y flujo del estudiante | [http://127.0.0.1:5173](http://127.0.0.1:5173/) |
+| Panel de administración | [http://127.0.0.1:5173/admin/](http://127.0.0.1:5173/admin/) |
+| Diapositivas de defensa | [http://127.0.0.1:5173/diapositivas_presentacion.html](http://127.0.0.1:5173/diapositivas_presentacion.html) |
 
-### Compilar para Producción (Build)
+En **Ingresar**, elige **Usar cuenta de prueba**, solicita el código y escríbelo tal como aparece en la bandeja local. Desde el mapa se propone `estudiante.demo@ucb.edu.bo` y desde el panel se propone `admin.demo@ucb.edu.bo`. Usar el mismo navegador comparte la sesión entre ambos. Para mostrar los dos roles a la vez, usa una segunda ventana privada.
+
+Al iniciar se crea `data/ecoreport.sqlite` con seis puntos iniciales. Los cambios se conservan al recargar la página y reiniciar el servidor. La demostración funciona sin servicio de correo. El mapa usa mosaicos de OpenStreetMap y permite consultar la lista y los puntos si los mosaicos no cargan. [Documentación de SQLite en Node.js](https://nodejs.org/download/release/latest-v24.x/docs/api/sqlite.html) · [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+## Ver los registros y repetir la prueba
+
+```bash
+npm run db:inspeccionar
+npm run db:inspeccionar -- "Punto Defensa PET"
+npm test
+```
+
+El inspector abre la base en modo lectura y muestra los puntos con su versión, sus materiales y la bitácora. En [el guion de defensa](docs/DEFENSA.md) están los pasos de la demo, el modelo relacional, consultas de lectura y preguntas sobre CRUD, correo, patrones, SOLID e IHC.
+
+La carpeta [diseno/figma](diseno/figma/README.md) contiene los vectores de ambas versiones y los pasos para crear otra copia editable.
+
+## Organización del código
+
+| Ubicación | Responsabilidad |
+| --- | --- |
+| `src/views/` y `src/components/` | Vistas, formularios, navegación y feedback |
+| `admin/index.html` y `src/admin.js` | Panel web, búsqueda, verificación y bitácora |
+| `src/services/` y `src/utils/storage.js` | Cliente HTTP, sesión y estado disponible para las vistas |
+| `shared/validacion.js` | Reglas de correo y del formulario compartidas con el servidor |
+| `api/ecoreport.js` y `server/db.js` | Entrada de Vercel y conexión a SQLite local o Turso |
+| `server/api.js` | Contrato HTTP y autorización |
+| `server/autenticacion.js` | Códigos de acceso, sesiones y envío de correo |
+| `server/puntos.js` | Repositorio CRUD y transacciones |
+| `server/schema.sql` y `server/depositos.sql` | Esquema relacional y migraciones iniciales |
+
+El perfil permite importar los reportes y favoritos antiguos guardados en ese mismo navegador. La importación requiere una sesión y una acción expresa desde **Mi perfil**. La versión anterior no almacenaba autoría por reporte.
+
+## Despliegue en Vercel
+
+Vercel compila Vite y sirve `/api/` con una función Node.js. La integración de Turso proporciona `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` como variables del servidor. La función aplica las migraciones de SQLite y carga el catálogo inicial al abrir una base nueva. Las operaciones de la demo en línea se guardan en Turso. El inspector de la terminal consulta el SQLite local.
+
+Para habilitar las cuentas ficticias en un despliegue, guarda `ECOREPORT_DEMO_ACCESS` como variable sensible de al menos 16 caracteres. Consulta el mapa sin iniciar sesión. Para reportar o usar el panel de la demo, elige **Usar cuenta de prueba**, escribe la clave compartida por el equipo y copia el código de seis dígitos mostrado en pantalla. Mantén la clave fuera del repositorio público. Los adjuntos en Vercel admiten hasta 2 MiB. [Funciones en Node.js de Vercel](https://vercel.com/docs/functions/runtimes/node-js) · [Integración de Turso en Vercel](https://vercel.com/marketplace/tursocloud).
+
+## Ejecutar con correo real
+
+Copia `.env.example` a `.env`. Configura `ECOREPORT_RESEND_KEY`, `ECOREPORT_MAIL_FROM` con un remitente habilitado, `ECOREPORT_ORIGIN` con el origen HTTPS del servidor y `ECOREPORT_ADMIN_EMAILS` con las direcciones UCB autorizadas, separadas por comas. Define `ECOREPORT_DB_PATH` si la base necesita vivir en un volumen persistente. Las claves se leen en Node.js y la bandeja local se desactiva al configurar el proveedor. [API de envío de Resend](https://resend.com/docs/api-reference/emails/send-email).
+
 ```bash
 npm run build
+npm start
 ```
 
----
-
-## 🏛️ Matriz de Principios SOLID Aplicados
-
-| Principio SOLID | Implementación en la Arquitectura de EcoMapa | Archivo de Referencia |
-|---|---|---|
-| **S — Single Responsibility Principle (SRP)** | Cada módulo atiende una sola responsabilidad: `geo.js` calcula trigonometría esférica de Haversine, `storage.js` gestiona la persistencia de `localStorage`, `validationService.js` valida reglas de negocio, y `authService.js` administra sesiones. | `src/utils/geo.js`<br>`src/services/validationService.js` |
-| **O — Open/Closed Principle (OCP)** | El catálogo de materiales (`materiales.json`) y puntos (`puntos.json`) está desacoplado del motor de renderizado. Se pueden añadir nuevos residuos (ej. Tetrapak, Orgánicos) sin alterar la lógica de cálculo o de componentes. | `src/data/materiales.json`<br>`src/data/puntos.json` |
-| **L — Liskov Substitution Principle (LSP)** | Todas las vistas del enrutador SPA (`MapView`, `DetailView`, `RouteView`, `GuiaView`, `PerfilView`, `ReportView`) implementan contratos homogéneos que devuelven elementos DOM estandarizados consumibles por el enrutador. | `src/views/*`<br>`src/router.js` |
-| **I — Interface Segregation Principle (ISP)** | Los servicios exponen únicamente los métodos indispensables: `authService` expone `login`, `logout` y `estaAutenticado`; evitando acoplamientos innecesarios con la capa de presentación. | `src/services/authService.js` |
-| **D — Dependency Inversion Principle (DIP)** | Las vistas y componentes no acceden a variables globales ni modifican el DOM de sus ancestros; reciben dependencias y notifican eventos mediante callbacks de primer nivel (`onSelectPunto`, `onNavigate`, `onVolver`). | `src/components/Header.js`<br>`src/views/MapView.js` |
-
----
-
-## 🎯 Cumplimiento de Heurísticas de Usabilidad (Jakob Nielsen)
-
-* **H1: Visibilidad del estado del sistema:** Notificaciones Toast flotantes ante cada acción (guardado en favoritos, captura de GPS, suma de EcoPuntos).
-* **H3: Control y libertad del usuario:** Botones explícitos de retroceso (*"← Volver al mapa"*, *"Cancelar ruta"*), permitiendo salir de cualquier flujo sin consecuencias.
-* **H4: Consistencia y estándares:** Paleta cromática oficial (Teal `#1B7A6E`, Navy `#1B365D`, Gold `#C4A35A`), tipografía Inter en toda la interfaz y cumplimiento de la Ley de Fitts con botones táctiles mayores a 44px.
-* **H6: Prevención de errores (Requisito clave):** Validación estricta que bloquea envíos incompletos y verifica mediante geocercas que las coordenadas pertenezcan al radio urbano de Santa Cruz de la Sierra.
-* **H7: Flexibilidad y eficiencia de uso:** Buscador en vivo, filtros por categorías, selector rápido de perfiles de prueba y navegación directa por mapa o lista.
-* **H8: Estética y diseño minimalista:** Jerarquía visual limpia, información modularizada en tarjetas y ausencia de elementos superfluos.
-* **H9: Ayudar a reconocer, diagnosticar y recuperarse de errores:** Mensajes inline en color rojo accesible (`#D9534F`) indicando con claridad qué campo debe corregirse sin borrar los datos válidos ya ingresados.
-
----
-
-## 📂 Estructura Modular del Proyecto
-
-```text
-Proyecto-IHC-ODS-12-y-13/
-├── index.html                   # Shell base HTML5 mobile-first con Inter font
-├── package.json                 # Dependencias (Vite, Leaflet)
-├── vite.config.js               # Configuración del servidor en puerto 5173
-├── src/
-│   ├── components/              # Piezas de interfaz reutilizables
-│   │   ├── BottomNav.js         # Barra inferior fija de navegación
-│   │   ├── FilterBar.js         # Chips de filtrado y buscador
-│   │   ├── Header.js            # Encabezado institucional y EcoPuntos
-│   │   ├── LoginModal.js        # Modal de acceso universitario @ucb.edu.bo
-│   │   ├── Map.js               # Motor cartográfico Leaflet.js
-│   │   └── Toast.js             # Notificaciones no bloqueantes
-│   ├── data/                    # Datasets y constantes
-│   │   ├── materiales.json      # Catálogo oficial de residuos
-│   │   ├── puntos.json          # 6 puntos georreferenciados en Santa Cruz
-│   │   └── tipos.js             # Esquemas y usuario default UCB
-│   ├── services/                # Lógica de negocio y reglas
-│   │   ├── authService.js       # Autenticación con regex @ucb.edu.bo
-│   │   └── validationService.js # Validación preventiva Nielsen H6
-│   ├── styles/                  # Sistema de diseño CSS
-│   │   ├── auth.css             # Estilos de autenticación
-│   │   ├── components.css       # Estilos de componentes base
-│   │   ├── detail.css           # Ficha de detalle de contenedor
-│   │   ├── guide.css            # Estilos de manual ODS 12/13
-│   │   ├── layout.css           # Layout responsivo mobile-first
-│   │   ├── main.css             # Punto de entrada de estilos
-│   │   ├── map.css              # Pines SVG y contenedor de Leaflet
-│   │   ├── modal.css            # Modales de éxito y alerta
-│   │   ├── profile.css          # Perfil, estadísticas e insignias
-│   │   ├── report.css           # Formulario y dropzone fotográfico
-│   │   ├── route.css            # Asistente de ruta peatonal
-│   │   ├── typography.css       # Escala tipográfica Inter
-│   │   └── variables.css        # Tokens CSS de color y espaciado
-│   ├── utils/                   # Utilidades matemáticas y almacenamiento
-│   │   ├── formatters.js        # Formato de metros, km y minutos
-│   │   ├── geo.js               # Fórmula de Haversine y geocercas
-│   │   └── storage.js           # Capa de almacenamiento LocalStorage
-│   ├── views/                   # Pantallas del flujo de la aplicación
-│   │   ├── DetailView.js        # Ficha de detalle (Hi-Fi 02)
-│   │   ├── GuiaView.js          # Guía ODS y calculadora ambiental
-│   │   ├── MapView.js           # Pantalla principal con mapa interactivo
-│   │   ├── PerfilView.js        # Perfil del estudiante (Hi-Fi 06)
-│   │   ├── ReportView.js        # Formulario de reporte con GPS (Hi-Fi 04)
-│   │   └── RouteView.js         # Asistente peatonal guiado (Hi-Fi 03)
-│   ├── main.js                  # Orquestador principal y punto de entrada SPA
-│   └── router.js                # Enrutador cliente SPA sin recargas
-```
-
----
-
-## 📋 Registro Histórico de Tareas y Commits (14/14 Issues)
-
-1. **Tarea 1:** `feat: inicializa entorno base con vite, estructura modular y configuracion (Tarea 1)`
-2. **Tarea 2:** `feat: define dataset de puntos de acopio y categorias de reciclaje en santa cruz (Tarea 2)`
-3. **Tarea 3:** `feat: implementa utilidades geodesicas de haversine, persistencia local y vista interactiva (Tarea 3)`
-4. **Tarea 4:** `feat: implementa componentes reutilizables, header institucional, bottom nav y enrutador spa (Tarea 4)`
-5. **Tarea 5:** `feat: implementa vista de mapa interactivo con leaflet, pines personalizados y filtros de material (Tarea 5)`
-6. **Tarea 6:** `feat: construye ficha de detalle de contenedor y asistente de navegacion peatonal guiada (Tarea 6)`
-7. **Tarea 7:** `feat: construye formulario de reporte ciudadano con geolocalizacion y previsualizacion de foto (Tarea 7)`
-8. **Tarea 8:** `feat: aplica validacion preventiva nielsen h6 y modal de confirmacion con adjudicacion de ecopuntos (Tarea 8)`
-9. **Tarea 9:** `feat: implementa autenticacion universitaria simulada con correo ucb y control de acceso (Tarea 9)`
-10. **Tarea 10:** `feat: implementa gestion de perfil universitario, favoritos interactivos e historial de reportes (Tarea 10)`
-11. **Tarea 11:** `feat: incorpora modulo interactivo de guia ods 12-13 y calculadora de impacto ecologico (Tarea 11)`
-12. **Tarea 12:** `docs: actualiza documentacion integral con matriz solid, tabla de heuristicas nielsen y cierre (Tarea 12)`
-13. **Tarea 13:** `test: implementa suite de pruebas unitarias para haversine, validacion h6 y contrastes wcag (Tarea 13)`
-14. **Tarea 14:** `ci: anade flujo de integracion continua github actions y configuracion de despliegue (Tarea 14)`
+`npm start` sirve la interfaz y la API desde el mismo origen. Para enviar códigos en Vercel, configura el mismo remitente verificado y las variables de correo en el proyecto, con `ECOREPORT_ORIGIN` igual al dominio público HTTPS. La demo pública usa cuentas ficticias y muestra el código en pantalla.

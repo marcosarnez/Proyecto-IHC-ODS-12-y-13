@@ -1,73 +1,34 @@
-/**
- * Barra de Filtros y Búsqueda para EcoMapa
- * Permite filtrar por material reciclable y buscar por texto
- */
+import { MATERIALES } from '../../shared/catalogo.js';
+import { textoHtml } from '../utils/dom.js';
+import { icono } from './Iconos.js';
 
-import materialesData from '../data/materiales.json';
-
-export function renderFilterBar(filtroActivo = 'todos', valorBusqueda = '') {
+export function renderFilterBar(filtro, busqueda) {
   return `
     <div class="search-filter-section">
-      <!-- Buscador de puntos o avenidas -->
-      <div class="search-input-wrapper">
-        <span class="search-icon">🔍</span>
-        <input 
-          type="text" 
-          id="search-point-input" 
-          class="search-input" 
-          placeholder="Buscar contenedor, calle o avenida..." 
-          value="${valorBusqueda}"
-          autocomplete="off"
-          aria-label="Buscar puntos de acopio"
-        />
-      </div>
-
-      <!-- Chips horizontales de categorías -->
-      <div class="filter-bar" role="tablist" aria-label="Categorías de reciclaje">
-        <button 
-          class="filter-chip ${filtroActivo === 'todos' ? 'active' : ''}" 
-          data-filter="todos"
-          role="tab"
-          aria-selected="${filtroActivo === 'todos' ? 'true' : 'false'}"
-        >
-          ♻ Todos
-        </button>
-        ${materialesData.map(mat => `
-          <button 
-            class="filter-chip ${filtroActivo === mat.id ? 'active' : ''}" 
-            data-filter="${mat.id}"
-            role="tab"
-            aria-selected="${filtroActivo === mat.id ? 'true' : 'false'}"
-          >
-            ${mat.icono} ${mat.nombre}
-          </button>
+      <label class="search-input-wrapper">
+        ${icono('buscar')}
+        <span class="sr-only">Buscar puntos de acopio</span>
+        <input type="search" class="search-input" placeholder="Busca un punto o dirección" value="${textoHtml(busqueda)}" autocomplete="off" />
+      </label>
+      <div class="filter-bar" role="group" aria-label="Filtrar por material">
+        ${[{ id: 'todos', nombre: 'Todos' }, ...MATERIALES].map(({ id, nombre }) => `
+          <button class="filter-chip ${filtro === id ? 'active' : ''}" type="button" data-filter="${id}" aria-pressed="${filtro === id}">${nombre}</button>
         `).join('')}
       </div>
     </div>
   `;
 }
 
-export function initFilterBarEvents(onFilterChange, onSearchChange) {
-  const chips = document.querySelectorAll('.filter-chip');
-  chips.forEach(chip => {
-    chip.addEventListener('click', (e) => {
-      const cat = e.currentTarget.getAttribute('data-filter');
-      chips.forEach(c => {
-        c.classList.remove('active');
-        c.setAttribute('aria-selected', 'false');
+export function initFilterBarEvents(contenedor, onFiltro, onBusqueda) {
+  const controles = [...contenedor.querySelectorAll('[data-filter]')];
+  controles.forEach(boton => {
+    boton.addEventListener('click', () => {
+      controles.forEach(control => {
+        control.classList.toggle('active', control === boton);
+        control.setAttribute('aria-pressed', String(control === boton));
       });
-      e.currentTarget.classList.add('active');
-      e.currentTarget.setAttribute('aria-selected', 'true');
-      if (cat && onFilterChange) {
-        onFilterChange(cat);
-      }
+      onFiltro(boton.dataset.filter);
     });
   });
-
-  const searchInput = document.getElementById('search-point-input');
-  if (searchInput && onSearchChange) {
-    searchInput.addEventListener('input', (e) => {
-      onSearchChange(e.target.value.trim().toLowerCase());
-    });
-  }
+  contenedor.querySelector('input[type="search"]').addEventListener('input', evento => onBusqueda(evento.target.value));
 }

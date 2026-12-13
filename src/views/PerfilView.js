@@ -1,188 +1,127 @@
-/**
- * Vista de Perfil Universitario, Gestión de Sesión e Historial (Figma Hi-Fi 06)
- * Permite cambiar de estudiante, ver puntos favoritos y contenedores reportados
- */
-
-import { getSesionActual, cerrarSesion } from '../services/authService.js';
-import { getPuntos, getFavoritos, toggleFavorito } from '../utils/storage.js';
-import { formatearDistancia } from '../utils/formatters.js';
-import { renderLoginModal } from '../components/LoginModal.js';
-import { router } from '../router.js';
+import { icono } from '../components/Iconos.js';
+import { confirmarEliminacion } from '../components/Dialogo.js';
 import { mostrarToast } from '../components/Toast.js';
+import { getSesionActual } from '../services/authService.js';
+import { cambiarFavorito, datosLegados, eliminarPunto, getFavoritos, getPuntos, importarDatosLocales } from '../utils/storage.js';
+import { textoHtml } from '../utils/dom.js';
 
-export function renderPerfilView() {
-  const container = document.createElement('div');
-  container.className = 'profile-view-container';
-  container.style.display = 'flex';
-  container.style.flexDirection = 'column';
-  container.style.gap = '14px';
-
+export function renderPerfilView({ onIngresar, onSalir, onActualizar }) {
+  const contenedor = document.createElement('section');
+  contenedor.className = 'profile-view-container';
   const usuario = getSesionActual();
-  const todosLosPuntos = getPuntos();
-  const idsFavoritos = getFavoritos();
+  const favoritos = getPuntos().filter(punto => getFavoritos().includes(punto.id));
+  const propios = usuario ? getPuntos().filter(punto => punto.propio && punto.origen === 'comunidad') : [];
+  const legado = usuario ? datosLegados() : { puntos: [], favoritos: [] };
 
-  // Filtrar puntos favoritos
-  const puntosFavoritos = todosLosPuntos.filter(p => idsFavoritos.includes(p.id));
-
-  // Filtrar puntos reportados por la comunidad/usuario (aquellos con id que empieza en 'pto-usr')
-  const puntosReportados = todosLosPuntos.filter(p => p.id && p.id.startsWith('pto-usr'));
-
-  container.innerHTML = `
-    <!-- Tarjeta de Identificación Institucional -->
-    <div class="profile-card">
-      <div class="profile-header-banner">
-        <div class="profile-avatar">
-          ${usuario.estaAutenticado === false ? '👤' : '👩‍🎓'}
-        </div>
-        <div style="flex: 1;">
-          <h2 class="text-h2" style="font-size: 17px; color: var(--color-secondary);">${usuario.nombre}</h2>
-          <p class="text-caption" style="color: var(--text-body); font-weight: 500;">
-            ${usuario.carrera} • ${usuario.semestre || 'Campus UCB'}
-          </p>
-          <p style="font-size: 11px; color: var(--color-primary); font-weight: 600;">
-            ${usuario.email}
-          </p>
-        </div>
-      </div>
-
-      <!-- Cuadrícula de Métricas -->
-      <div class="profile-stats-grid">
-        <div class="stat-box">
-          <span class="stat-value" style="color: #C4A35A;">⭐ ${usuario.ecoPuntos}</span>
-          <span class="stat-label">EcoPuntos</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" style="color: var(--color-primary);">♻ ${usuario.kgReciclados || 14.5} kg</span>
-          <span class="stat-label">Reciclados</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value" style="color: var(--color-secondary);">🌱 ${usuario.co2PrevenidoKg || 42.1} kg</span>
-          <span class="stat-label">CO₂ Evitado</span>
-        </div>
-      </div>
-
-      <!-- Botones de Acción de Cuenta -->
-      <div style="display: flex; gap: 8px; margin-top: 4px;">
-        <button class="btn-secondary" id="btn-cambiar-cuenta" style="flex: 1; font-size: 12px; padding: 7px;">
-          🔄 Cambiar de cuenta UCB
-        </button>
-        <button class="btn-secondary" id="btn-cerrar-sesion" style="font-size: 12px; padding: 7px; color: var(--color-danger);">
-          Salir
-        </button>
-      </div>
+  contenedor.innerHTML = `
+    <div class="page-heading">
+      <h1 class="text-h1">Mi perfil</h1>
+      ${usuario ? `<p>${textoHtml(usuario.email)}</p>` : '<p>Estás explorando como invitado.</p>'}
     </div>
-
-    <!-- Puntos Favoritos Guardados -->
-    <div class="profile-card">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h3 class="text-h3">⭐ Mis Puntos Favoritos (${puntosFavoritos.length})</h3>
-        <span class="text-caption">Acceso rápido</span>
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        ${puntosFavoritos.length === 0 ? `
-          <p class="text-caption" style="text-align: center; padding: 12px; color: var(--text-muted);">
-            No tienes puntos guardados en favoritos aún.
-          </p>
-        ` : puntosFavoritos.map(pto => `
-          <div class="fav-item-row">
-            <div class="fav-item-info">
-              <strong style="color: var(--text-main); font-size: 13px;">${pto.nombre}</strong>
-              <span style="font-size: 11px; color: var(--text-muted);">${pto.direccion}</span>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <button class="fav-action-btn btn-ir-detalle" data-id="${pto.id}">
-                Ver
-              </button>
-              <button class="fav-action-btn btn-quitar-fav" data-id="${pto.id}" style="color: var(--color-danger);" title="Eliminar de favoritos">
-                ✕
-              </button>
+    <section class="profile-card perfil-cuenta">
+      ${usuario ? `
+        <div>
+          <h2 class="text-h2">${textoHtml(usuario.nombre)}</h2>
+          <p class="text-body premio">${icono('estrella', true)} ${usuario.ecoPuntos} EcoPuntos</p>
+        </div>
+        <div class="acciones">
+          ${usuario.rol === 'admin' ? '<a class="btn-primary" href="/admin/">Abrir panel web</a>' : ''}
+          <button class="btn-secondary" type="button" data-salir>${icono('salir')} Cerrar sesión</button>
+        </div>
+      ` : `
+        <h2 class="text-h2">Tu cuenta UCB</h2>
+        <p class="text-body">Ingresa para publicar puntos y guardar tus favoritos en tu cuenta.</p>
+        <button class="btn-primary" type="button" data-ingresar>Ingresar con correo UCB</button>
+      `}
+    </section>
+    ${usuario?.impacto?.depositos ? `
+      <section class="profile-card perfil-depositos">
+        <h2 class="text-h2">Depósitos registrados</h2>
+        <p class="text-body">${usuario.impacto.depositos} depósitos · ${usuario.impacto.kg.toFixed(2)} kg estimados · ${usuario.impacto.co2.toFixed(2)} kg de CO₂ estimados.</p>
+      </section>
+    ` : ''}
+    <section class="profile-card perfil-favoritos" aria-labelledby="titulo-favoritos">
+      <h2 class="text-h2 titulo-icono" id="titulo-favoritos">${icono('corazon')} Favoritos <span class="conteo">${favoritos.length}</span></h2>
+      ${favoritos.length ? favoritos.map(punto => `
+        <div class="perfil-fila">
+          <a href="#detalle/${punto.id}">${textoHtml(punto.nombre)}</a>
+          <button class="btn-icono favorito-activo" type="button" data-quitar-favorito="${punto.id}" aria-label="Quitar de favoritos">${icono('corazon', true)}</button>
+          <p>${textoHtml(punto.direccion)}</p>
+        </div>
+      `).join('') : '<p class="text-body">Guarda puntos desde el mapa para encontrarlos aquí.</p>'}
+    </section>
+    ${usuario ? `
+      <section class="profile-card perfil-reportes" aria-labelledby="titulo-mis-reportes">
+        <h2 class="text-h2" id="titulo-mis-reportes">Mis reportes <span class="conteo">${propios.length}</span></h2>
+        ${propios.length ? propios.map(punto => `
+          <div class="perfil-fila perfil-fila-reporte">
+            <a href="#detalle/${punto.id}">${textoHtml(punto.nombre)}</a>
+            <p>${textoHtml(punto.direccion)}</p>
+            <div class="acciones">
+              <a class="btn-secondary" href="#editar/${punto.id}">Editar</a>
+              <button class="btn-danger-sec" type="button" data-eliminar="${punto.id}">Eliminar</button>
             </div>
           </div>
-        `).join('')}
-      </div>
-    </div>
-
-    <!-- Puntos Reportados por la Comunidad -->
-    <div class="profile-card">
-      <h3 class="text-h3">📍 Mis Contenedores Reportados (${puntosReportados.length})</h3>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        ${puntosReportados.length === 0 ? `
-          <p class="text-caption" style="text-align: center; padding: 12px; color: var(--text-muted);">
-            Aún no has reportado nuevos contenedores. Pulsa en "Reportar" para registrar uno y ganar 50 puntos.
-          </p>
-        ` : puntosReportados.map(pto => `
-          <div class="fav-item-row">
-            <div class="fav-item-info">
-              <strong style="color: var(--text-main); font-size: 13px;">${pto.nombre}</strong>
-              <span style="font-size: 11px; color: #137333; font-weight: 600;">● Publicado y activo en el mapa</span>
-            </div>
-            <button class="fav-action-btn btn-ir-detalle" data-id="${pto.id}">
-              Ver en mapa
-            </button>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-
-    <!-- Insignias Universitarias -->
-    <div class="profile-card">
-      <h3 class="text-h3">🏅 Insignias Universitarias UCB</h3>
-      <div class="badges-container">
-        ${(usuario.insignias || []).map(ins => `
-          <div class="badge-card unlocked">
-            <div class="badge-card-icon">${ins.icono}</div>
-            <div>
-              <strong style="font-size: 13px; color: var(--color-secondary);">${ins.nombre}</strong>
-              <div style="font-size: 11px; color: var(--text-muted);">${ins.descripcion}</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
+        `).join('') : '<p class="text-body">Tus puntos publicados aparecerán aquí.</p><a class="btn-secondary" href="#reportar">Reportar punto</a>'}
+      </section>
+    ` : ''}
+    ${legado.puntos.length || legado.favoritos.length ? `
+      <section class="profile-card perfil-importar">
+        <h2 class="text-h2">Datos de la versión anterior</h2>
+        <p class="text-body">Encontramos ${legado.puntos.length} reportes y ${legado.favoritos.length} favoritos de este navegador. Si son tuyos, puedes copiarlos a tu cuenta.</p>
+        <button class="btn-secondary" type="button" data-importar>Importar mis datos locales</button>
+      </section>
+    ` : ''}
+    ${usuario?.rol !== 'admin' ? `<a class="perfil-admin-link" href="/admin/">Administración web ${icono('flecha')}</a>` : ''}
   `;
-
-  setTimeout(() => {
-    // Ver detalle de favorito
-    container.querySelectorAll('.btn-ir-detalle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        router.navegar('detalle', { puntoId: id });
-      });
-    });
-
-    // Quitar favorito
-    container.querySelectorAll('.btn-quitar-fav').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        toggleFavorito(id);
-        mostrarToast('Punto retirado de tus favoritos', 'info');
-        router.navegar('perfil'); // refresca vista
-      });
-    });
-
-    // Cambiar de cuenta
-    const btnCambiar = container.querySelector('#btn-cambiar-cuenta');
-    if (btnCambiar) {
-      btnCambiar.addEventListener('click', () => {
-        const modal = renderLoginModal(
-          () => router.navegar('perfil'),
-          () => {}
-        );
-        document.body.appendChild(modal);
-      });
+  contenedor.querySelector('[data-ingresar]')?.addEventListener('click', onIngresar);
+  const salir = contenedor.querySelector('[data-salir]');
+  salir?.addEventListener('click', async () => {
+    salir.disabled = true;
+    salir.textContent = 'Cerrando sesión…';
+    try {
+      await onSalir();
+    } catch (error) {
+      mostrarToast(error.message, 'error');
+      salir.disabled = false;
+      salir.innerHTML = `${icono('salir')} Cerrar sesión`;
     }
-
-    // Cerrar sesión
-    const btnSalir = container.querySelector('#btn-cerrar-sesion');
-    if (btnSalir) {
-      btnSalir.addEventListener('click', () => {
-        cerrarSesion();
-        mostrarToast('Has salido de tu cuenta institucional', 'info');
-        router.navegar('perfil');
-      });
+  });
+  for (const boton of contenedor.querySelectorAll('[data-quitar-favorito]')) {
+    boton.addEventListener('click', async () => {
+      boton.disabled = true;
+      try {
+        await cambiarFavorito(boton.dataset.quitarFavorito, false);
+        if (contenedor.isConnected) onActualizar();
+        mostrarToast('Punto retirado de favoritos.');
+      } catch (error) {
+        mostrarToast(error.message, 'error');
+      } finally {
+        boton.disabled = false;
+      }
+    });
+  }
+  for (const boton of contenedor.querySelectorAll('[data-eliminar]')) {
+    const punto = propios.find(fila => fila.id === boton.dataset.eliminar);
+    boton.addEventListener('click', () => confirmarEliminacion(punto.nombre, async () => {
+      await eliminarPunto(punto);
+      onActualizar();
+      mostrarToast('Punto eliminado del mapa.');
+    }));
+  }
+  const importar = contenedor.querySelector('[data-importar]');
+  importar?.addEventListener('click', async () => {
+    importar.disabled = true;
+    importar.textContent = 'Importando…';
+    try {
+      const resultado = await importarDatosLocales();
+      const aviso = resultado.omitidos.length ? ` Se omitieron ${resultado.omitidos.length} reportes con datos incompatibles o eliminados.` : '';
+      mostrarToast(`Copiados ${resultado.guardados} reportes y ${resultado.favoritos} favoritos.${aviso}`, resultado.omitidos.length ? 'advertencia' : 'exito', 7000);
+    } catch (error) {
+      mostrarToast(error.message, 'error');
+    } finally {
+      if (contenedor.isConnected) onActualizar();
     }
-  }, 0);
-
-  return container;
+  });
+  return contenedor;
 }

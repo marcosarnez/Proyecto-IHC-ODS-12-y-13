@@ -1,34 +1,34 @@
 :root {
   /* Paleta Corporativa EcoMapa UCB */
-  --color-primary: #1B7A6E;          /* Verde Ecológico UCB */
-  --color-primary-hover: #156359;
-  --color-primary-light: #E6F4F1;
-  --color-primary-surface: #F0F9F8;
+  --color-primary: #186a56;
+  --color-primary-hover: #104f40;
+  --color-primary-light: #e4f1ea;
+  --color-primary-surface: #eff7f2;
 
-  --color-secondary: #1B365D;        /* Azul Marino Institucional */
+  --color-secondary: #193d36;
   --color-secondary-hover: #132742;
   --color-secondary-light: #EBF0F7;
 
-  --color-accent: #C4A35A;           /* Oro / EcoPuntos */
-  --color-accent-light: #FAF5EA;
+  --color-accent: #825812;
+  --color-accent-light: #fbf1da;
 
   /* Estados de Sistema */
-  --color-success: #28A745;
-  --color-warning: #F5A623;
-  --color-danger: #D9534F;
-  --color-info: #17A2B8;
+  --color-success: #186a56;
+  --color-warning: #80500f;
+  --color-danger: #a32235;
+  --color-info: #225c82;
 
   /* Superficies y Fondos */
-  --bg-app: #F5F7FA;
+  --bg-app: #f4f6f2;
   --bg-card: #FFFFFF;
-  --bg-subtle: #EDF2F7;
-  --border-color: #E2E8F0;
-  --border-focus: #1B7A6E;
+  --bg-subtle: #eff3ee;
+  --border-color: #dce5dd;
+  --border-focus: #186a56;
 
   /* Jerarquía de Texto */
-  --text-main: #1A202C;
-  --text-body: #4A5568;
-  --text-muted: #718096;
+  --text-main: #182a24;
+  --text-body: #3b5046;
+  --text-muted: #53665c;
   --text-inverse: #FFFFFF;
 
   /* Espaciado Modular (Base 4px / 8px) */

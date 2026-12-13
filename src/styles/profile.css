@@ -1,124 +1,36 @@
-/* Estilos para el Perfil Universitario y Gestión de Cuenta (Hi-Fi 06) */
-
+.profile-view-container { display: grid; gap: 15px; width: min(100%, 760px); margin: 0 auto; }
 .profile-card {
-  background-color: var(--bg-card);
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 17px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  background: var(--bg-card);
 }
-
-.profile-header-banner {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.profile-avatar {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-primary-light), #C6F6D5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  border: 2px solid white;
-  box-shadow: var(--shadow-sm);
-  flex-shrink: 0;
-}
-
-.profile-stats-grid {
+.perfil-cuenta .premio { margin-top: 7px; color: var(--color-accent); }
+.titulo-icono { display: flex; align-items: center; gap: 7px; }
+.perfil-fila {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.stat-box {
-  background-color: var(--bg-subtle);
-  padding: 10px 8px;
-  border-radius: var(--radius-md);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stat-value {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-secondary);
-}
-
-.stat-label {
-  font-size: 10px;
-  color: var(--text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-/* Lista de Favoritos en Perfil */
-.fav-item-row {
-  display: flex;
-  justify-content: space-between;
+  width: 100%;
+  gap: 2px 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 9px 0;
+  border-top: 1px solid var(--border-color);
   align-items: center;
-  padding: 10px 12px;
-  background-color: var(--bg-subtle);
-  border-radius: var(--radius-md);
-  font-size: 12px;
-  gap: 8px;
 }
+.perfil-fila > a { font-weight: 660; text-decoration: none; overflow-wrap: anywhere; }
+.perfil-fila > a:hover { text-decoration: underline; }
+.perfil-fila p { grid-column: 1; font-size: .82rem; color: var(--text-muted); overflow-wrap: anywhere; }
+.perfil-fila-reporte { grid-template-columns: minmax(0, 1fr); }
+.perfil-fila-reporte .acciones { margin-top: 5px; }
+.perfil-admin-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; color: var(--color-primary-hover); font-size: .9rem; font-weight: 650; margin-left: 10px; }
 
-.fav-item-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.fav-action-btn {
-  background: white;
-  border: 1px solid var(--border-color);
-  padding: 5px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--color-primary);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.fav-action-btn:hover {
-  background-color: var(--color-primary-light);
-}
-
-/* Insignias */
-.badges-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-.badge-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  background-color: var(--bg-subtle);
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  transition: all var(--transition-fast);
-}
-
-.badge-card.unlocked {
-  border-color: rgba(196, 163, 90, 0.4);
-  background-color: #FAF6ED;
-}
-
-.badge-card-icon {
-  font-size: 24px;
+.perfil-cuenta { background: #e4f0e3; border-color: #c6dbc9; }
+@media (min-width: 1050px) {
+  .profile-view-container { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); align-items: start; }
+  .profile-view-container > .page-heading, .perfil-importar, .perfil-admin-link { grid-column: 1 / -1; }
+  .perfil-cuenta, .perfil-depositos { grid-column: 1; }
+  .perfil-favoritos { grid-column: 2; grid-row: 2; }
+  .perfil-reportes { grid-column: 2; }
 }
