@@ -1,112 +1,12 @@
-/* Estilos para la Guía Educativa ODS 12/13 y Calculadora Ecológica */
-
-.guide-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.ods-badge-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.ods-pill {
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ods-12 {
-  background-color: #BF8B2E;
-  color: white;
-}
-
-.ods-13 {
-  background-color: #3F7E44;
-  color: white;
-}
-
-/* Calculadora Interactiva */
-.calc-container {
-  background: linear-gradient(135deg, #F0FDF4, #E6F4EA);
-  border: 1px solid rgba(27, 122, 110, 0.25);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
-.calc-results-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.calc-result-box {
-  background-color: white;
-  border-radius: var(--radius-md);
-  padding: 8px;
-  text-align: center;
-  border: 1px solid rgba(27, 122, 110, 0.15);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.calc-val {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--color-primary);
-}
-
-.calc-lbl {
-  font-size: 10px;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Acordeón Didáctico */
-.guide-accordion-item {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: all var(--transition-fast);
-}
-
-.guide-accordion-item:hover {
-  border-color: var(--color-primary);
-}
-
-.guide-accordion-header {
-  padding: 10px 14px;
-  background-color: var(--bg-subtle);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.guide-accordion-body {
-  padding: 12px 14px;
-  background-color: white;
-  font-size: 12px;
-  color: var(--text-body);
-  line-height: 1.5;
-  border-top: 1px solid var(--border-color);
-}
+.guide-view-container { display: grid; gap: 20px; width: min(100%, 840px); margin: 0 auto; }
+.guide-card { display: grid; gap: 10px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 18px; }
+.guide-calculo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(100px, 1fr); gap: 9px; }
+.guide-calculo label > span { display: block; margin-bottom: 3px; }
+.calc-results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.calc-result-box { display: grid; gap: 3px; background: var(--color-primary-surface); border-radius: 8px; padding: 10px; }
+.calc-val { color: var(--color-primary-hover); font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 750; }
+.calc-lbl { color: var(--text-muted); font-size: .76rem; }
+.guide-card .btn-primary { justify-self: start; }
+.guide-accordion-item { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); }
+.guide-accordion-item summary { padding: 11px 12px; cursor: pointer; font-weight: 650; min-height: 44px; }
+.guide-accordion-item p { padding: 0 12px 12px; }

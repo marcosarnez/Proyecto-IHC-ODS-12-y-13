@@ -1,232 +1,237 @@
-/**
- * Vista de Formulario de Reporte Ciudadano (Figma Mid-Fi 04)
- * Permite registrar un nuevo punto de acopio con geolocalización y foto
- */
+import { ESTADOS, MATERIALES, MAX_FOTO_BYTES, TIPOS_FOTO } from '../../shared/catalogo.js';
+import { COORD_UCB } from '../utils/geo.js';
+import { icono } from '../components/Iconos.js';
+import { aplicarErroresVisuales, validarFormularioReporte } from '../services/validationService.js';
+import { textoHtml } from '../utils/dom.js';
 
-import materialesData from '../data/materiales.json';
-import { COORD_UCB } from '../components/Map.js';
-import { mostrarToast } from '../components/Toast.js';
+const leerFoto = (archivo) => new Promise((resolver, rechazar) => {
+  const lector = new FileReader();
+  lector.onload = () => resolver(lector.result);
+  lector.onerror = () => rechazar(new Error('No se pudo leer la imagen. Selecciónala de nuevo.'));
+  lector.readAsDataURL(archivo);
+});
 
-export function renderReportView(onSubmitReporte, onVolver) {
-  const container = document.createElement('div');
-  container.className = 'report-view-container';
-
-  container.innerHTML = `
-    <!-- Barra superior -->
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <button class="btn-back" id="btn-cancelar-reporte">
-        ← Cancelar
-      </button>
-      <span class="text-caption">Nuevo Reporte Comunitario</span>
+export function renderReportView(onGuardar, onVolver, { punto, admin = false } = {}) {
+  const contenedor = document.createElement('section');
+  contenedor.className = 'report-view-container';
+  const titulo = punto ? 'Editar punto' : admin ? 'Nuevo punto' : 'Reportar punto';
+  const accion = punto ? 'Guardar cambios' : admin ? 'Crear punto' : 'Publicar reporte';
+  contenedor.innerHTML = `
+    <div class="page-heading">
+      ${admin ? '' : `<button class="btn-back" type="button" data-cancelar-top>${icono('volver')} Volver</button>`}
+      <h1 class="text-h1" id="titulo-formulario-punto">${titulo}</h1>
+      ${!punto && !admin ? '<p>Agrega un contenedor al mapa de la comunidad.</p>' : ''}
     </div>
-
-    <form id="form-reportar-punto" novalidate>
-      <div class="report-card">
-        <div>
-          <h2 class="text-h2" style="color: var(--color-secondary);">Reportar Punto de Acopio</h2>
-          <p class="text-caption">Tus datos ayudarán a mantener el mapa actualizado para toda la comunidad UCB.</p>
-        </div>
-
-        <!-- Paso 1: Ubicación -->
-        <div class="form-group">
-          <div class="report-step-title">
-            <span class="report-step-num">1</span>
-            <span>Ubicación del contenedor</span>
+    <form id="form-reportar-punto" class="formulario" novalidate>
+      <fieldset class="form-section">
+        <legend>Ubicación del contenedor</legend>
+        <div class="formulario">
+          <label class="form-label" for="report-nombre">Nombre del punto</label>
+          <input type="text" id="report-nombre" name="nombre" data-campo="nombre" class="form-input" maxlength="100" placeholder="Ej. Punto PET del bloque de aulas" aria-describedby="error-nombre" value="${textoHtml(punto?.nombre)}" required />
+          <span class="form-error-msg" data-error="nombre" id="error-nombre"></span>
+          <label class="form-label" for="report-direccion">Dirección o referencia</label>
+          <input type="text" id="report-direccion" name="direccion" data-campo="direccion" class="form-input" maxlength="180" placeholder="Ej. Patio central, Campus UCB Norte" aria-describedby="error-direccion" value="${textoHtml(punto?.direccion)}" required />
+          <span class="form-error-msg" data-error="direccion" id="error-direccion"></span>
+          <div class="acciones acciones-coordenadas">
+            <button class="btn-secondary" type="button" data-gps>${icono('gps')} Usar mi GPS</button>
+            <button class="btn-secondary" type="button" data-campus>Usar ubicación del campus</button>
           </div>
-
-          <label class="form-label" for="report-nombre">Nombre descriptivo o referencia *</label>
-          <input 
-            type="text" 
-            id="report-nombre" 
-            class="form-input" 
-            placeholder="Ej. Contenedor Vidrio / PET Calle Puerto Rico" 
-            required 
-          />
-          <span class="form-error-msg" id="error-nombre">El nombre debe tener al menos 3 caracteres.</span>
-
-          <label class="form-label" for="report-direccion" style="margin-top: 8px;">Dirección o intersección *</label>
-          <input 
-            type="text" 
-            id="report-direccion" 
-            class="form-input" 
-            placeholder="Ej. Av. Bush casi 2do Anillo (frente a UCB)" 
-            required 
-          />
-          <span class="form-error-msg" id="error-direccion">Ingresa una dirección o referencia válida.</span>
-
-          <!-- Botón de GPS -->
-          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
-            <button type="button" class="gps-capture-btn" id="btn-capturar-gps">
-              <span>📍</span>
-              <span id="txt-gps">Capturar mi ubicación GPS actual</span>
-            </button>
-            <div class="gps-coords-badge" id="badge-coordenadas">
-              Coordenadas: Lat <span id="val-lat">${COORD_UCB[0]}</span>, Lng <span id="val-lng">${COORD_UCB[1]}</span>
+          <div class="campos-coordenadas">
+            <div>
+              <label class="form-label" for="report-lat">Latitud</label>
+              <input class="form-input" id="report-lat" name="lat" data-campo="coordenadas" type="number" step="any" placeholder="-17.6939" value="${punto?.lat ?? ''}" aria-describedby="error-coordenadas" required />
             </div>
-            <span class="form-error-msg" id="error-coordenadas">Las coordenadas deben estar dentro del área urbana de Santa Cruz.</span>
+            <div>
+              <label class="form-label" for="report-lng">Longitud</label>
+              <input class="form-input" id="report-lng" name="lng" type="number" step="any" placeholder="-63.1481" value="${punto?.lng ?? ''}" aria-describedby="error-coordenadas" required />
+            </div>
           </div>
+          <p class="text-caption" role="status" data-gps-estado>Confirma que las coordenadas coinciden con el contenedor.</p>
+          <span class="form-error-msg" data-error="coordenadas" id="error-coordenadas"></span>
         </div>
-
-        <!-- Paso 2: Materiales -->
-        <div class="form-group">
-          <div class="report-step-title">
-            <span class="report-step-num">2</span>
-            <span>Materiales que recibe *</span>
-          </div>
-
-          <div class="materials-grid" id="grid-materiales">
-            ${materialesData.map(mat => `
-              <label class="material-checkbox-label" data-mat="${mat.id}">
-                <input type="checkbox" name="material" value="${mat.id}" style="accent-color: var(--color-primary);" />
-                <span>${mat.icono} ${mat.nombre}</span>
-              </label>
-            `).join('')}
-          </div>
-          <span class="form-error-msg" id="error-materiales">Debes marcar al menos un tipo de residuo admitido.</span>
+      </fieldset>
+      <fieldset class="form-section">
+        <legend>Materiales aceptados</legend>
+        <div class="materials-grid">
+          ${MATERIALES.map(({ id, nombre }, indice) => `
+            <label class="material-checkbox-label">
+              <input type="checkbox" name="material" value="${id}" ${indice === 0 ? 'data-campo="materiales"' : ''} aria-describedby="error-materiales" ${punto?.materiales.includes(id) ? 'checked' : ''} />
+              <span>${nombre}</span>
+            </label>
+          `).join('')}
         </div>
-
-        <!-- Paso 3: Estado y Horario -->
-        <div class="form-group">
-          <div class="report-step-title">
-            <span class="report-step-num">3</span>
-            <span>Estado operativo</span>
-          </div>
-
+        <span class="form-error-msg" data-error="materiales" id="error-materiales"></span>
+      </fieldset>
+      <fieldset class="form-section">
+        <legend>Información del punto</legend>
+        <div class="formulario">
           <label class="form-label" for="report-estado">Condición del contenedor</label>
-          <select id="report-estado" class="form-input" style="cursor: pointer;">
-            <option value="operativo">🟢 Operativo (Limpio y con espacio)</option>
-            <option value="medio">🟡 Capacidad media (50% lleno)</option>
-            <option value="lleno">🔴 Lleno (Requiere recojo)</option>
-            <option value="danado">⚙ Dañado / Requiere mantenimiento</option>
+          <select id="report-estado" name="estado" data-campo="estado" class="form-input" aria-describedby="error-estado">
+            ${Object.entries(ESTADOS).map(([id, nombre]) => `<option value="${id}" ${punto?.estado === id ? 'selected' : ''}>${nombre}</option>`).join('')}
           </select>
+          <span class="form-error-msg" data-error="estado" id="error-estado"></span>
+          <label class="form-label" for="report-horario">Horario (opcional)</label>
+          <input class="form-input" id="report-horario" name="horario" data-campo="horario" maxlength="120" value="${textoHtml(punto?.horario)}" aria-describedby="error-horario" />
+          <span class="form-error-msg" data-error="horario" id="error-horario"></span>
+          <label class="form-label" for="report-detalles">Indicaciones (opcional)</label>
+          <textarea class="form-input" id="report-detalles" name="detalles" data-campo="detalles" rows="3" maxlength="500" aria-describedby="error-detalles">${textoHtml(punto?.detalles)}</textarea>
+          <span class="form-error-msg" data-error="detalles" id="error-detalles"></span>
+          ${admin ? `
+            <label class="check-line"><input type="checkbox" name="abierto" ${punto?.abierto === false ? '' : 'checked'} /> Abierto al público</label>
+            <label class="check-line"><input type="checkbox" name="verificado" ${punto?.verificadoUCB ? 'checked' : ''} /> Ubicación verificada</label>
+          ` : ''}
         </div>
-
-        <!-- Paso 4: Evidencia Fotográfica -->
-        <div class="form-group">
-          <div class="report-step-title">
-            <span class="report-step-num">4</span>
-            <span>Fotografía de respaldo (Opcional)</span>
-          </div>
-
-          <input type="file" id="input-foto" accept="image/*" style="display: none;" />
-          <div class="photo-dropzone" id="dropzone-foto">
-            <span style="font-size: 28px;">📷</span>
-            <strong style="font-size: 13px; color: var(--color-secondary);">Toca para subir o tomar una foto</strong>
-            <span class="text-caption">Formatos JPG, PNG (máx. 5 MB)</span>
-            <img id="preview-foto" class="photo-preview-img" alt="Vista previa del contenedor" />
-          </div>
-        </div>
-
-        <!-- Botón de Envío -->
-        <button type="submit" class="btn-primary" id="btn-submit-reporte" style="padding: 12px; font-size: 14px; margin-top: 8px;">
-          🚀 Publicar Reporte (+50 EcoPuntos)
-        </button>
+      </fieldset>
+      <fieldset class="form-section">
+        <legend>Foto del contenedor (opcional)</legend>
+        <label class="sr-only" for="report-foto">Seleccionar foto</label>
+        <input class="form-input input-foto" id="report-foto" type="file" accept="image/jpeg,image/png,image/webp" data-campo="foto" aria-describedby="foto-ayuda error-foto" />
+        <p class="text-caption" id="foto-ayuda">JPG, PNG o WebP de hasta 5 MB. La foto se verá en el mapa.</p>
+        <span class="form-error-msg" data-error="foto" id="error-foto" role="alert"></span>
+        <img class="foto-reporte" data-foto-preview alt="Vista previa del contenedor" hidden />
+        <button class="btn-secondary" type="button" data-quitar-foto hidden>Quitar foto</button>
+      </fieldset>
+      <p class="form-error-msg" data-error-general role="alert"></p>
+      <p class="sr-only" data-guardando role="status"></p>
+      <div class="acciones form-acciones">
+        <button class="btn-primary" type="submit">${accion}</button>
+        <button class="btn-secondary" type="button" data-cancelar>Cancelar</button>
       </div>
     </form>
   `;
+  const formulario = contenedor.querySelector('form');
+  const campos = formulario.elements;
+  const estadoGps = contenedor.querySelector('[data-gps-estado]');
+  const inputFoto = contenedor.querySelector('#report-foto');
+  const vistaFoto = contenedor.querySelector('[data-foto-preview]');
+  const quitarFoto = contenedor.querySelector('[data-quitar-foto]');
+  const botonGuardar = formulario.querySelector('[type="submit"]');
+  const botonesCancelar = [...contenedor.querySelectorAll('[data-cancelar], [data-cancelar-top]')];
+  const botonGps = contenedor.querySelector('[data-gps]');
+  const errorGeneral = contenedor.querySelector('[data-error-general]');
+  let foto;
+  let leyendoFoto = false;
+  let guardando = false;
+  let revisionFoto = 0;
+  const solicitud = crypto.randomUUID();
+  const fotoActual = punto?.tieneFoto ? `/api/puntos/${punto.id}/foto?v=${punto.version}` : '';
 
-  // Variables locales de coordenadas y foto
-  let latActual = COORD_UCB[0];
-  let lngActual = COORD_UCB[1];
-  let fotoDataUrl = null;
+  const actualizarFoto = () => {
+    const src = foto === undefined ? fotoActual : foto;
+    vistaFoto.hidden = !src;
+    quitarFoto.hidden = !src;
+    if (src) vistaFoto.src = src;
+    else vistaFoto.removeAttribute('src');
+  };
+  actualizarFoto();
+  for (const boton of botonesCancelar) boton.addEventListener('click', onVolver);
 
-  setTimeout(() => {
-    // Evento volver
-    const btnVolver = container.querySelector('#btn-cancelar-reporte');
-    if (btnVolver && onVolver) {
-      btnVolver.addEventListener('click', onVolver);
+  function fijarCoordenadas([lat, lng], mensaje) {
+    campos.lat.value = lat;
+    campos.lng.value = lng;
+    estadoGps.textContent = mensaje;
+    const error = formulario.querySelector('#error-coordenadas');
+    error.textContent = '';
+    error.classList.remove('visible');
+    campos.lat.removeAttribute('aria-invalid');
+  }
+  contenedor.querySelector('[data-campus]').addEventListener('click', () => {
+    fijarCoordenadas(COORD_UCB, 'Ubicación de referencia del Campus UCB Norte seleccionada.');
+  });
+  botonGps.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      estadoGps.textContent = 'Este navegador no ofrece GPS. Puedes introducir las coordenadas.';
+      return;
     }
+    botonGps.disabled = true;
+    estadoGps.textContent = 'Buscando tu ubicación…';
+    navigator.geolocation.getCurrentPosition(posicion => {
+      fijarCoordenadas([posicion.coords.latitude.toFixed(6), posicion.coords.longitude.toFixed(6)], 'Ubicación obtenida por GPS.');
+      botonGps.disabled = false;
+    }, () => {
+      estadoGps.textContent = 'No se obtuvo la ubicación. Introduce las coordenadas o usa la referencia del campus.';
+      botonGps.disabled = false;
+    }, { timeout: 7000 });
+  });
 
-    // Toggle visual de checkboxes
-    container.querySelectorAll('.material-checkbox-label').forEach(lbl => {
-      const chk = lbl.querySelector('input');
-      chk.addEventListener('change', () => {
-        lbl.classList.toggle('checked', chk.checked);
-      });
-    });
-
-    // Captura GPS
-    const btnGps = container.querySelector('#btn-capturar-gps');
-    const txtGps = container.querySelector('#txt-gps');
-    const valLat = container.querySelector('#val-lat');
-    const valLng = container.querySelector('#val-lng');
-
-    if (btnGps) {
-      btnGps.addEventListener('click', () => {
-        if ('geolocation' in navigator) {
-          txtGps.textContent = 'Obteniendo GPS...';
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              latActual = parseFloat(pos.coords.latitude.toFixed(5));
-              lngActual = parseFloat(pos.coords.longitude.toFixed(5));
-              valLat.textContent = latActual;
-              valLng.textContent = lngActual;
-              txtGps.textContent = '¡Ubicación GPS capturada con éxito!';
-              mostrarToast('GPS fijado con precisión', 'exito');
-            },
-            () => {
-              latActual = COORD_UCB[0];
-              lngActual = COORD_UCB[1];
-              valLat.textContent = latActual;
-              valLng.textContent = lngActual;
-              txtGps.textContent = 'Ubicación fijada en Campus UCB';
-              mostrarToast('No se obtuvo GPS satelital; usando Campus UCB', 'info');
-            },
-            { timeout: 6000 }
-          );
-        }
-      });
+  inputFoto.addEventListener('change', async () => {
+    const archivo = inputFoto.files[0];
+    if (!archivo) return;
+    const revision = ++revisionFoto;
+    const error = formulario.querySelector('#error-foto');
+    error.classList.remove('visible');
+    error.textContent = '';
+    leyendoFoto = botonGuardar.disabled = true;
+    try {
+      if (!TIPOS_FOTO.includes(archivo.type) || archivo.size > MAX_FOTO_BYTES) throw new Error('Selecciona JPG, PNG o WebP de hasta 5 MB.');
+      const nuevaFoto = await leerFoto(archivo);
+      if (revision !== revisionFoto) return;
+      foto = nuevaFoto;
+      actualizarFoto();
+    } catch (fallo) {
+      if (revision !== revisionFoto) return;
+      error.textContent = fallo.message;
+      error.classList.add('visible');
+      inputFoto.value = '';
+    } finally {
+      if (revision === revisionFoto) leyendoFoto = botonGuardar.disabled = false;
     }
+  });
+  quitarFoto.addEventListener('click', () => {
+    revisionFoto++;
+    leyendoFoto = botonGuardar.disabled = false;
+    foto = null;
+    inputFoto.value = '';
+    actualizarFoto();
+  });
 
-    // Carga de Fotografía
-    const dropzone = container.querySelector('#dropzone-foto');
-    const inputFoto = container.querySelector('#input-foto');
-    const previewFoto = container.querySelector('#preview-foto');
-
-    if (dropzone && inputFoto) {
-      dropzone.addEventListener('click', () => inputFoto.click());
-
-      inputFoto.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (loadEvt) => {
-            fotoDataUrl = loadEvt.target.result;
-            previewFoto.src = fotoDataUrl;
-            previewFoto.classList.add('visible');
-            mostrarToast('Foto cargada correctamente', 'exito');
-          };
-          reader.readAsDataURL(file);
-        }
-      });
+  formulario.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    if (guardando || leyendoFoto) return;
+    const datos = {
+      nombre: campos.nombre.value,
+      direccion: campos.direccion.value,
+      lat: campos.lat.valueAsNumber,
+      lng: campos.lng.valueAsNumber,
+      estado: campos.estado.value,
+      horario: campos.horario.value,
+      detalles: campos.detalles.value,
+      materiales: new FormData(formulario).getAll('material'),
+      version: punto?.version,
+      solicitud,
+      foto,
+      desdePanel: admin,
+      abierto: campos.abierto?.checked,
+      verificadoUCB: campos.verificado?.checked
+    };
+    errorGeneral.classList.remove('visible');
+    const { esValido, errores } = validarFormularioReporte(datos);
+    aplicarErroresVisuales(formulario, errores);
+    if (!esValido) {
+      errorGeneral.textContent = 'Revisa los campos indicados antes de guardar.';
+      errorGeneral.classList.add('visible');
+      return;
     }
-
-    // Envío del formulario
-    const form = container.querySelector('#form-reportar-punto');
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const materialesSeleccionados = Array.from(
-          container.querySelectorAll('input[name="material"]:checked')
-        ).map(chk => chk.value);
-
-        const nuevoPuntoData = {
-          nombre: container.querySelector('#report-nombre').value.trim(),
-          direccion: container.querySelector('#report-direccion').value.trim(),
-          lat: latActual,
-          lng: lngActual,
-          materiales: materialesSeleccionados,
-          estado: container.querySelector('#report-estado').value,
-          foto: fotoDataUrl
-        };
-
-        if (onSubmitReporte) {
-          onSubmitReporte(nuevoPuntoData);
-        }
-      });
+    guardando = botonGuardar.disabled = true;
+    botonesCancelar.forEach(boton => { boton.disabled = true; });
+    const dialogo = contenedor.closest('dialog');
+    if (dialogo) dialogo.dataset.ocupado = 'true';
+    botonGuardar.textContent = 'Guardando…';
+    const progreso = formulario.querySelector('[data-guardando]');
+    progreso.textContent = 'Guardando el punto.';
+    try {
+      await onGuardar(datos);
+    } catch (fallo) {
+      aplicarErroresVisuales(formulario, fallo.campos || {});
+      errorGeneral.textContent = fallo.message;
+      errorGeneral.classList.add('visible');
+    } finally {
+      guardando = botonGuardar.disabled = false;
+      botonesCancelar.forEach(boton => { boton.disabled = false; });
+      if (dialogo) dialogo.dataset.ocupado = 'false';
+      botonGuardar.textContent = accion;
+      progreso.textContent = '';
     }
-  }, 0);
-
-  return container;
+  });
+  return contenedor;
 }

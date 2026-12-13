@@ -1,57 +1,34 @@
-/**
- * Enrutador SPA ligero para EcoMapa
- * Gestiona el cambio de vistas sin recargas de página y el historial de navegación
- */
+const RUTAS = new Set(['mapa', 'detalle', 'ruta', 'guia', 'perfil', 'reportar', 'editar']);
 
 class Router {
   constructor() {
-    this.rutaActual = 'mapa';
-    this.parametros = {};
     this.oyentes = [];
-    this.historial = [];
+    this.leerDireccion();
+    window.addEventListener('hashchange', () => {
+      this.leerDireccion();
+      this.actualizar();
+    });
   }
 
-  /**
-   * Suscribe una función para reaccionar a los cambios de ruta
-   * @param {Function} callback 
-   */
-  suscribir(callback) {
-    if (typeof callback === 'function') {
-      this.oyentes.push(callback);
-    }
+  leerDireccion() {
+    const [ruta, puntoId] = location.hash.slice(1).split('/');
+    this.rutaActual = RUTAS.has(ruta) ? ruta : 'mapa';
+    this.parametros = puntoId && /^pto-[a-z0-9-]+$/.test(puntoId) ? { puntoId } : {};
   }
 
-  /**
-   * Navega a una ruta destino con parámetros opcionales
-   * @param {string} ruta 
-   * @param {Object} params 
-   */
-  navegar(ruta, params = {}) {
-    if (this.rutaActual !== ruta || JSON.stringify(this.parametros) !== JSON.stringify(params)) {
-      this.historial.push({ ruta: this.rutaActual, params: this.parametros });
-      this.rutaActual = ruta;
-      this.parametros = params;
-      this._notificar();
-    }
+  suscribir(oyente) {
+    this.oyentes.push(oyente);
   }
 
-  /**
-   * Regresa a la vista anterior o a la ruta por defecto ('mapa')
-   */
-  volver() {
-    if (this.historial.length > 0) {
-      const previo = this.historial.pop();
-      this.rutaActual = previo.ruta;
-      this.parametros = previo.params;
-    } else {
-      this.rutaActual = 'mapa';
-      this.parametros = {};
-    }
-    this._notificar();
+  navegar(ruta, { puntoId } = {}, reemplazar = false) {
+    const hash = `#${ruta}${puntoId ? `/${puntoId}` : ''}`;
+    if (location.hash !== hash) history[reemplazar ? 'replaceState' : 'pushState'](null, '', hash);
+    this.leerDireccion();
+    this.actualizar();
   }
 
-  _notificar() {
-    this.oyentes.forEach(cb => cb(this.rutaActual, this.parametros));
+  actualizar() {
+    for (const oyente of this.oyentes) oyente(this.rutaActual, this.parametros);
   }
 }
 

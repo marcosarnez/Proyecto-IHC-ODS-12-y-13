@@ -1,4 +1,4 @@
-name: CI Build EcoMapa UCB
+name: CI EcoReport
 
 on:
   push:
@@ -17,11 +17,13 @@ jobs:
     - name: Configurar Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20
+        node-version: 24
         cache: 'npm'
 
     - name: Instalar dependencias
-      run: npm install
+      run: npm ci
+    - name: Verificar el CRUD y las sesiones
+      run: npm test
 
     - name: Compilar proyecto (Vite Build)
       run: npm run build

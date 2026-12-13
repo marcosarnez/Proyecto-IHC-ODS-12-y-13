@@ -1,57 +1,24 @@
-/**
- * Modal de Confirmación de Reporte Exitoso (Figma Mid-Fi 05)
- * Informa el éxito, muestra la recompensa de EcoPuntos y permite ver el punto en el mapa
- */
+import { abrirDialogo } from '../components/Dialogo.js';
+import { icono } from '../components/Iconos.js';
 
-export function renderSuccessModal(nuevoPunto, onVerEnMapa, onCerrar) {
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay';
-  overlay.id = 'success-modal-overlay';
-
-  overlay.innerHTML = `
-    <div class="success-modal-card">
-      <div class="success-check-icon" aria-hidden="true">✔</div>
-
-      <div>
-        <h2 class="text-h2" style="color: var(--color-secondary); margin-bottom: 6px;">¡Punto Publicado!</h2>
-        <p class="text-body" style="font-size: 13px;">
-          Tu reporte <strong>"${nuevoPunto.nombre}"</strong> ha sido incorporado al mapa y ya es visible para la comunidad UCB.
-        </p>
-      </div>
-
-      <div class="success-points-pill">
-        <span>⭐</span>
-        <span>+50 EcoPuntos Ganados</span>
-      </div>
-
-      <div class="success-actions">
-        <button class="btn-primary" id="btn-modal-ver-mapa">
-          🗺 Ver nuevo punto en el mapa
-        </button>
-        <button class="btn-secondary" id="btn-modal-cerrar">
-          Volver a la vista principal
-        </button>
-      </div>
+export function mostrarReportePublicado({ punto, premio }, onDetalle, onMapa) {
+  const dialogo = document.createElement('dialog');
+  dialogo.className = 'dialogo dialogo-exito';
+  dialogo.setAttribute('aria-labelledby', 'titulo-publicado');
+  dialogo.innerHTML = `
+    <span class="feedback-icono">${icono('check')}</span>
+    <h2 class="text-h2" id="titulo-publicado">Punto publicado</h2>
+    <p class="text-body"><strong></strong> ya está disponible en el mapa.</p>
+    ${premio ? `<p class="premio">${icono('estrella', true)} +${premio} EcoPuntos</p>` : ''}
+    <div class="acciones">
+      <button class="btn-primary" type="button" data-ver>Ver punto</button>
+      <button class="btn-secondary" type="button" data-mapa>Volver al mapa</button>
     </div>
   `;
-
-  setTimeout(() => {
-    const btnVer = overlay.querySelector('#btn-modal-ver-mapa');
-    if (btnVer && onVerEnMapa) {
-      btnVer.addEventListener('click', () => {
-        overlay.remove();
-        onVerEnMapa(nuevoPunto.id);
-      });
-    }
-
-    const btnCerrar = overlay.querySelector('#btn-modal-cerrar');
-    if (btnCerrar && onCerrar) {
-      btnCerrar.addEventListener('click', () => {
-        overlay.remove();
-        onCerrar();
-      });
-    }
-  }, 0);
-
-  return overlay;
+  dialogo.querySelector('strong').textContent = punto.nombre;
+  const ir = (accion) => { dialogo.close(); accion(); };
+  dialogo.querySelector('[data-ver]').addEventListener('click', () => ir(() => onDetalle(punto.id)));
+  dialogo.querySelector('[data-mapa]').addEventListener('click', () => ir(onMapa));
+  dialogo.addEventListener('cancel', evento => { evento.preventDefault(); ir(onMapa); });
+  abrirDialogo(dialogo);
 }

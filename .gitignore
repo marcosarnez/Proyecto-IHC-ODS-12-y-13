@@ -18,6 +18,8 @@ pnpm-debug.log*
 .env
 .env.production
 .env.local
+.env.*.local
+/data/
 
 # Editores y SO
 .vscode/*

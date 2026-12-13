@@ -8,6 +8,7 @@ const RADIO_TIERRA_METROS = 6371000;
 
 // Velocidad peatonal promedio universitaria en Santa Cruz (4.5 km/h ≈ 75 metros/minuto)
 const VELOCIDAD_PEATONAL_M_MIN = 75;
+export const COORD_UCB = [-17.6939, -63.1481];
 
 /**
  * Convierte grados sexagesimales a radianes
@@ -59,7 +60,7 @@ export function calcularTiempoCaminata(distanciaMetros) {
 
 /**
  * Valida si un punto se encuentra dentro de los límites metropolitanos de Santa Cruz
- * (Para prevenir reportes erróneos según Heurística Nielsen H6)
+ * (Para prevenir reportes erróneos según la heurística H5 de Nielsen)
  * @param {number} lat 
  * @param {number} lng 
  * @returns {boolean}

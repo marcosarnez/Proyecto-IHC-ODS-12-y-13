@@ -1,0 +1,9 @@
+{
+  "name": "EcoReport · Pantallas para la defensa",
+  "id": "2026121301715131",
+  "api": "1.0.0",
+  "main": "codigo.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

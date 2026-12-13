@@ -1,126 +1,130 @@
-/**
- * Modal de Identificación Universitaria UCB
- * Exige correo @ucb.edu.bo para permitir la publicación de reportes
- */
+import { esCorreoUCBValido, modoDemo, solicitarCodigo, verificarCodigo } from '../services/authService.js';
+import { aplicarErroresVisuales } from '../services/validationService.js';
+import { abrirDialogo } from './Dialogo.js';
+import { icono } from './Iconos.js';
 
-import { loginConCorreoUCB } from '../services/authService.js';
-import { mostrarToast } from './Toast.js';
-
-export function renderLoginModal(onLoginExitoso, onCancelar) {
-  const overlay = document.createElement('div');
-  overlay.className = 'modal-overlay';
-  overlay.id = 'login-modal-overlay';
-
-  overlay.innerHTML = `
-    <div class="auth-modal-card">
-      <div class="auth-brand-badge">
-        <span class="auth-ucb-logo">🎓</span>
-        <div>
-          <strong style="color: var(--color-secondary); font-size: 14px; display: block;">Comunidad UCB Santa Cruz</strong>
-          <span style="font-size: 11px; color: var(--text-muted);">Acceso institucional para mapeo y EcoPuntos</span>
-        </div>
-      </div>
-
-      <div>
-        <h3 class="text-h3" style="margin-bottom: 4px;">Identifícate con tu correo UCB</h3>
-        <p class="text-caption">Para mantener la veracidad de los puntos de acopio, solo estudiantes y docentes pueden registrar contenedores.</p>
-      </div>
-
-      <form id="form-login-ucb" novalidate style="display: flex; flex-direction: column; gap: 10px;">
-        <div class="form-group">
-          <label class="form-label" for="login-nombre">Nombre completo</label>
-          <input type="text" id="login-nombre" class="form-input" placeholder="Ej. Valentina Roca" value="Valentina Roca" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="login-email">Correo Institucional (@ucb.edu.bo) *</label>
-          <input 
-            type="email" 
-            id="login-email" 
-            class="form-input" 
-            placeholder="usuario@ucb.edu.bo" 
-            value="valentina.roca@ucb.edu.bo" 
-            required 
-          />
-          <span class="form-error-msg" id="error-login-email"></span>
-        </div>
-
-        <button type="submit" class="btn-primary" style="margin-top: 6px;">
-          Ingresar y continuar
-        </button>
-      </form>
-
-      <!-- Accesos Rápidos de Estudiantes de Prueba -->
-      <div>
-        <span class="text-caption" style="font-weight: 600; display: block; margin-bottom: 6px;">O selecciona un perfil de prueba:</span>
-        <div class="quick-users-list">
-          <button type="button" class="quick-user-btn" data-email="valentina.roca@ucb.edu.bo" data-nombre="Valentina Roca" data-carrera="Ingeniería de Software">
-            <span>👩‍🎓 Valentina Roca</span>
-            <span style="color: var(--text-muted); font-size: 11px;">@ucb.edu.bo</span>
-          </button>
-          <button type="button" class="quick-user-btn" data-email="marcos.arnez@ucb.edu.bo" data-nombre="Marcos Arnez" data-carrera="Ingeniería de Sistemas">
-            <span>👨‍💻 Marcos Arnez</span>
-            <span style="color: var(--text-muted); font-size: 11px;">@ucb.edu.bo</span>
-          </button>
-          <button type="button" class="quick-user-btn" data-email="emanuel.justiniano@ucb.edu.bo" data-nombre="Emanuel Justiniano" data-carrera="Ingeniería de Telecomunicaciones">
-            <span>👨‍💻 Emanuel Justiniano</span>
-            <span style="color: var(--text-muted); font-size: 11px;">@ucb.edu.bo</span>
-          </button>
-        </div>
-      </div>
-
-      <button type="button" class="btn-secondary" id="btn-login-cancelar" style="margin-top: 4px;">
-        Continuar como invitado (solo explorar)
-      </button>
+export function mostrarLogin(onLoginExitoso, { admin = false } = {}) {
+  if (document.getElementById('acceso-ucb')) return;
+  const modal = document.createElement('dialog');
+  modal.className = 'dialogo dialogo-acceso';
+  modal.id = 'acceso-ucb';
+  modal.setAttribute('aria-labelledby', 'titulo-acceso');
+  modal.innerHTML = `
+    <div class="dialogo-encabezado">
+      <h2 class="text-h2" id="titulo-acceso">Ingresar con correo UCB</h2>
+      <button class="btn-icono" type="button" aria-label="Cerrar acceso" data-cerrar>${icono('cerrar')}</button>
     </div>
+    <p class="text-body" id="acceso-descripcion">Confirma tu correo @ucb.edu.bo para ${admin ? 'ingresar al panel' : 'guardar cambios en tu cuenta'}.</p>
+    <form class="formulario" id="form-solicitar-codigo" novalidate>
+      <label class="form-label" for="login-nombre">Nombre</label>
+      <input class="form-input" id="login-nombre" name="nombre" data-campo="nombre" aria-describedby="error-login-nombre" autocomplete="name" maxlength="80" required autofocus />
+      <span class="form-error-msg" id="error-login-nombre" data-error="nombre"></span>
+      <label class="form-label" for="login-email">Correo institucional</label>
+      <input class="form-input" id="login-email" name="email" data-campo="email" aria-describedby="error-login-email" type="email" placeholder="usuario@ucb.edu.bo" autocomplete="email" maxlength="90" required />
+      <span class="form-error-msg" id="error-login-email" data-error="email"></span>
+      <button class="btn-primary" type="submit">Solicitar código</button>
+      ${modoDemo() ? '<button class="btn-secondary" type="button" data-demo>Usar cuenta de prueba</button>' : ''}
+    </form>
+    <form class="formulario" id="form-verificar-codigo" novalidate hidden>
+      <div class="bandeja-demo" data-bandeja hidden><span>Bandeja local de prueba</span><strong data-codigo-demo></strong></div>
+      <label class="form-label" for="login-codigo">Código de 6 dígitos</label>
+      <input class="form-input codigo-acceso" id="login-codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required />
+      <button class="btn-primary" type="submit">Verificar e ingresar</button>
+      <button class="btn-secondary" type="button" data-otro>Solicitar otro código</button>
+    </form>
+    <p class="form-error-msg" id="error-acceso" role="alert"></p>
+    <p class="sr-only" role="status" data-acceso-estado></p>
   `;
+  const solicitar = modal.querySelector('#form-solicitar-codigo');
+  const verificar = modal.querySelector('#form-verificar-codigo');
+  const error = modal.querySelector('#error-acceso');
+  const estado = modal.querySelector('[data-acceso-estado]');
+  const cerrar = modal.querySelector('[data-cerrar]');
+  const descripcion = modal.querySelector('#acceso-descripcion');
+  const inicioDescripcion = descripcion.textContent;
+  let solicitud;
 
-  setTimeout(() => {
-    const form = overlay.querySelector('#form-login-ucb');
-    const inputEmail = overlay.querySelector('#login-email');
-    const inputNombre = overlay.querySelector('#login-nombre');
-    const errorMsg = overlay.querySelector('#error-login-email');
+  function feedback(mensaje = '') {
+    error.textContent = mensaje;
+    error.classList.toggle('visible', Boolean(mensaje));
+  }
 
-    // Procesar login
-    const intentarLogin = (email, nombre, carrera) => {
-      const res = loginConCorreoUCB(email, nombre, carrera);
-      if (res.exito) {
-        mostrarToast(`Bienvenido/a, ${res.usuario.nombre} 👋`, 'exito');
-        overlay.remove();
-        if (onLoginExitoso) onLoginExitoso(res.usuario);
-      } else {
-        errorMsg.textContent = res.mensaje;
-        errorMsg.classList.add('visible');
-        inputEmail.classList.add('error');
-      }
-    };
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        intentarLogin(inputEmail.value, inputNombre.value, 'Ingeniería');
-      });
+  async function ejecutar(form, etiqueta, accion) {
+    const controles = [...form.elements, cerrar];
+    const boton = form.querySelector('[type="submit"]');
+    const texto = boton.textContent;
+    modal.dataset.ocupado = 'true';
+    controles.forEach(control => { control.disabled = true; });
+    boton.textContent = etiqueta;
+    estado.textContent = etiqueta;
+    feedback();
+    try {
+      return await accion();
+    } catch (fallo) {
+      feedback(fallo.message);
+      return fallo;
+    } finally {
+      modal.dataset.ocupado = 'false';
+      controles.forEach(control => { control.disabled = false; });
+      boton.textContent = texto;
+      estado.textContent = '';
     }
+  }
 
-    // Botones rápidos
-    overlay.querySelectorAll('.quick-user-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const email = btn.getAttribute('data-email');
-        const nombre = btn.getAttribute('data-nombre');
-        const carrera = btn.getAttribute('data-carrera');
-        intentarLogin(email, nombre, carrera);
-      });
-    });
-
-    // Cancelar / Modo invitado
-    const btnCancel = overlay.querySelector('#btn-login-cancelar');
-    if (btnCancel) {
-      btnCancel.addEventListener('click', () => {
-        overlay.remove();
-        if (onCancelar) onCancelar();
-      });
+  cerrar.addEventListener('click', () => modal.close());
+  solicitar.querySelector('[data-demo]')?.addEventListener('click', () => {
+    solicitar.elements.nombre.value = admin ? 'Administrador de prueba' : 'Estudiante de prueba';
+    solicitar.elements.email.value = admin ? 'admin.demo@ucb.edu.bo' : 'estudiante.demo@ucb.edu.bo';
+    aplicarErroresVisuales(solicitar, {});
+    feedback();
+    solicitar.querySelector('[type="submit"]').focus();
+  });
+  solicitar.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const nombre = solicitar.elements.nombre.value.trim();
+    const email = solicitar.elements.email.value.trim();
+    feedback();
+    const campos = {};
+    if (!nombre) campos.nombre = 'Indica tu nombre.';
+    if (!esCorreoUCBValido(email)) campos.email = 'Escribe un correo con el dominio exacto @ucb.edu.bo.';
+    aplicarErroresVisuales(solicitar, campos);
+    if (Object.keys(campos).length) return;
+    const resultado = await ejecutar(solicitar, 'Solicitando…', () => solicitarCodigo(email, nombre));
+    if (resultado instanceof Error) return aplicarErroresVisuales(solicitar, resultado.campos || {});
+    solicitud = resultado.id;
+    descripcion.textContent = resultado.codigoDemo
+      ? 'Introduce el código de la bandeja local. Esta cuenta se usa para la demostración.'
+      : `Enviamos un código a ${email}. Caduca en 10 minutos.`;
+    const bandeja = modal.querySelector('[data-bandeja]');
+    bandeja.hidden = !resultado.codigoDemo;
+    bandeja.querySelector('[data-codigo-demo]').textContent = resultado.codigoDemo || '';
+    solicitar.hidden = true;
+    verificar.hidden = false;
+    verificar.elements.codigo.value = '';
+    verificar.elements.codigo.focus();
+  });
+  verificar.querySelector('[data-otro]').addEventListener('click', () => {
+    verificar.hidden = true;
+    solicitar.hidden = false;
+    descripcion.textContent = inicioDescripcion;
+    feedback();
+    solicitar.elements.email.focus();
+  });
+  verificar.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    const codigo = verificar.elements.codigo.value.trim();
+    if (!/^\d{6}$/.test(codigo)) {
+      feedback('Escribe el código de seis dígitos.');
+      verificar.elements.codigo.focus();
+      return;
     }
-  }, 0);
-
-  return overlay;
+    const resultado = await ejecutar(verificar, 'Verificando…', () => verificarCodigo(solicitud, codigo));
+    if (resultado instanceof Error) {
+      verificar.elements.codigo.focus();
+      return;
+    }
+    modal.close();
+    onLoginExitoso(resultado);
+  });
+  abrirDialogo(modal);
 }

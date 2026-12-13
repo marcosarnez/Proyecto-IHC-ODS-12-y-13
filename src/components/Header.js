@@ -1,36 +1,16 @@
-/**
- * Header Institucional de EcoMapa
- * Muestra imagotipo, subtítulo UCB y badge dinámico de EcoPuntos
- */
+import { icono } from './Iconos.js';
 
-import { getUsuario } from '../utils/storage.js';
+export function renderMarca() {
+  return `<span class="brand-logo">${icono('marca')}</span><span class="brand-title">EcoReport</span>`;
+}
 
-export function renderHeader() {
-  const usuario = getUsuario();
-
+export function renderHeader(usuario) {
   return `
-    <header class="app-header" id="app-header">
-      <div class="brand-section">
-        <div class="brand-logo" aria-hidden="true">🌿</div>
-        <div>
-          <h1 class="brand-title">EcoMapa</h1>
-          <p class="brand-subtitle">UCB Santa Cruz • ODS 12 y 13</p>
-        </div>
-      </div>
-      <button class="user-badge" id="btn-header-profile" title="Ver mi perfil universitario y EcoPuntos" aria-label="EcoPuntos acumulados: ${usuario.ecoPuntos}">
-        <span class="user-badge-icon">⭐</span>
-        <span class="user-badge-points" id="header-ecopuntos">${usuario.ecoPuntos}</span>
-        <span class="user-badge-unit">pts</span>
+    <header class="app-header">
+      <a class="brand-section" href="#mapa" aria-label="EcoReport, mapa">${renderMarca()}</a>
+      <button class="user-badge" type="button" id="btn-header-profile">
+        ${usuario ? `${icono('estrella', true)} <span>${usuario.ecoPuntos} <span class="badge-unidad">EcoPuntos</span></span>` : 'Ingresar'}
       </button>
     </header>
   `;
-}
-
-export function initHeaderEvents(onNavigate) {
-  const btnProfile = document.getElementById('btn-header-profile');
-  if (btnProfile && onNavigate) {
-    btnProfile.addEventListener('click', () => {
-      onNavigate('perfil');
-    });
-  }
 }
