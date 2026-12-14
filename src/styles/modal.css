@@ -11,7 +11,7 @@
   box-shadow: var(--shadow-lg);
 }
 .dialogo[open] { display: grid; gap: 12px; }
-.dialogo::backdrop { background: rgb(19 43 36 / 50%); }
+.dialogo::backdrop { background: rgb(19 39 66 / 56%); }
 .dialogo-encabezado { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
 .dialogo-encabezado .btn-icono { margin: -6px -6px -6px 0; }
 .dialogo-acceso form button { width: 100%; }
@@ -35,11 +35,11 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-primary-light);
-  color: var(--color-primary-hover);
+  background: var(--color-success-light);
+  color: var(--color-success);
 }
 .feedback-icono .icono { width: 25px; height: 25px; }
-.dialogo-exito .premio { width: fit-content; background: var(--color-accent-light); color: var(--color-accent); padding: 6px 10px; border-radius: 7px; }
+.dialogo-exito .premio { width: fit-content; background: var(--color-accent-light); color: var(--color-accent-ink); padding: 6px 10px; border-radius: 7px; }
 
 .toast-container {
   z-index: 1000;
@@ -58,9 +58,9 @@
   font-size: .9rem;
   font-weight: 600;
 }
-.toast-error { background: #8d2137; }
-.toast-advertencia { background: #704b14; }
-.toast-info { background: #27506a; }
+.toast-error { background: var(--color-danger); }
+.toast-advertencia { background: var(--color-accent-ink); }
+.toast-info { background: var(--color-secondary-active); }
 
 @media (max-width: 760px) {
   .toast-container { bottom: calc(76px + env(safe-area-inset-bottom)); }

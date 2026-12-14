@@ -66,7 +66,7 @@ function renderizarPuntos() {
     <div class="admin-kpis" aria-label="Resumen de puntos de acopio">
       <div class="admin-kpi"><span>Puntos en el mapa</span><strong>${total}</strong></div>
       <div class="admin-kpi"><span>Verificados</span><strong>${verificados}</strong></div>
-      <div class="admin-kpi"><span>Por verificar</span><strong>${total - verificados}</strong></div>
+      <div class="admin-kpi admin-kpi-revision"><span>Por verificar</span><strong>${total - verificados}</strong></div>
     </div>
     <section class="admin-panel" aria-labelledby="titulo-inventario">
       <div class="admin-panel-titulo">

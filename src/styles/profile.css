@@ -8,7 +8,20 @@
   border-radius: var(--radius-lg);
   background: var(--bg-card);
 }
-.perfil-cuenta .premio { margin-top: 7px; color: var(--color-accent); }
+.perfil-cuenta {
+  gap: 14px;
+  padding: clamp(18px, 2vw, 28px);
+  color: var(--text-inverse);
+  background: radial-gradient(ellipse at 104% 0%, var(--color-secondary-active), transparent 76%), var(--color-secondary);
+  border-color: var(--color-secondary-active);
+}
+.perfil-cuenta .text-body { color: var(--text-inverse-muted); }
+.perfil-cuenta .premio { margin-top: 10px; padding: 5px 10px; color: var(--color-secondary); background: var(--color-accent); border-radius: 7px; }
+.perfil-cuenta .btn-primary { border-color: var(--color-primary-light); }
+.perfil-cuenta :focus-visible { outline-color: var(--color-accent); }
+.perfil-favoritos { background: var(--bg-subtle); }
+.perfil-favoritos .conteo { background: var(--bg-control); color: var(--color-secondary); }
+.perfil-reportes, .perfil-depositos, .perfil-importar { border-color: var(--border-warm); }
 .titulo-icono { display: flex; align-items: center; gap: 7px; }
 .perfil-fila {
   display: grid;
@@ -24,9 +37,7 @@
 .perfil-fila p { grid-column: 1; font-size: .82rem; color: var(--text-muted); overflow-wrap: anywhere; }
 .perfil-fila-reporte { grid-template-columns: minmax(0, 1fr); }
 .perfil-fila-reporte .acciones { margin-top: 5px; }
-.perfil-admin-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; color: var(--color-primary-hover); font-size: .9rem; font-weight: 650; margin-left: 10px; }
-
-.perfil-cuenta { background: #e4f0e3; border-color: #c6dbc9; }
+.perfil-admin-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; color: var(--color-secondary); font-size: .9rem; font-weight: 650; margin-left: 10px; }
 @media (min-width: 1050px) {
   .profile-view-container { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); align-items: start; }
   .profile-view-container > .page-heading, .perfil-importar, .perfil-admin-link { grid-column: 1 / -1; }

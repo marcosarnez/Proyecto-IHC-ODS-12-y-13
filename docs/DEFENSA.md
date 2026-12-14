@@ -33,6 +33,8 @@ Para mostrar la versión pública, abre el [mapa en Vercel](https://proyecto-ihc
 | Feedback de operaciones | Errores junto al campo, progreso mientras se guarda, confirmación tras respuesta del servidor y diálogo antes de borrar. | Formulario, inicio de sesión y panel |
 | Sitio para computadora y celular | En computadora, navegación lateral y mapa con lista al lado. En celular, navegación inferior y contenido apilado. | Mapa en dos tamaños y [prototipos](../diseno/figma/README.md) |
 
+La paleta retoma la sección 17.1 del informe de IHC. El azul marino `#1B365D` identifica la navegación y las cabeceras, el verde petróleo `#1B7A6E` las acciones principales y el dorado `#C4A35A` los EcoPuntos y la línea del trayecto. Los fondos arena y las superficies azul claro diferencian áreas de lectura. La pestaña activa también se distingue por su indicador y la confirmación lleva icono y texto. [WCAG 2.2, uso del color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+
 ## Base de datos y CRUD
 
 ```mermaid

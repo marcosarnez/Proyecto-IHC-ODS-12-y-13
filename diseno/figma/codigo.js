@@ -1,7 +1,7 @@
 const C = {
-  fondo: '#f4f6f2', texto: '#182a24', tenue: '#53665c', institucional: '#15352e',
-  verde: '#186a56', suave: '#e4f1ea', borde: '#dce5dd', blanco: '#ffffff',
-  error: '#a32235', dorado: '#825812', oro: '#fbf1da'
+  fondo: '#f2ebde', texto: '#1b365d', tenue: '#4e6076', institucional: '#1b365d',
+  verde: '#1b7a6e', suave: '#e4ecf7', borde: '#c9d3df', blanco: '#fcf8ef',
+  error: '#b3282c', dorado: '#6c4b16', oro: '#f5e7c8'
 };
 
 const pantallas = [];
@@ -51,9 +51,9 @@ function pantalla(id, nombre, ancho, alto, dibujar) {
   const panel = activo => {
     caja(0, 0, 225, alto, C.institucional, null, 0);
     marca(23, 24, C.blanco);
-    texto('Administración web', 25, 81, 13, 400, '#b9d2c4');
+    texto('Administración web', 25, 81, 13, 400, '#dce8f8');
     for (const [etiqueta, clave, y] of [['Puntos de acopio', 'admin', 125], ['Bitácora', 'bitacora', 177]]) {
-      caja(17, y, 191, 45, clave === activo ? '#244e42' : C.institucional, null, 8, clave);
+      caja(17, y, 191, 45, clave === activo ? '#304d73' : C.institucional, null, 8, clave);
       texto(etiqueta, 31, y + 13, 14, 700, C.blanco);
     }
     caja(18, alto - 64, 188, 44, C.institucional, null, 8, 'mapa');
@@ -77,9 +77,9 @@ pantalla('mapa', 'Mapa de reciclaje', 390, 844, ({ caja, texto, icono, header, n
     caja(18 + i * 89, 250, 82, 44, i === 0 ? C.suave : C.blanco);
     texto(mat, 30 + i * 89, 263, 13, 700);
   }
-  caja(18, 312, 354, 293, '#e7eee6');
+  caja(18, 312, 354, 293, '#dde6ed');
   for (const [x, y, w, h] of [[72, 313, 4, 291], [259, 313, 11, 291], [19, 387, 352, 7], [19, 513, 352, 9], [19, 557, 351, 4]]) {
-    caja(x, y, w, h, '#f9faf7', null, 0);
+    caja(x, y, w, h, '#fcf8ef', null, 0);
   }
   for (const [x, y] of [[101, 524], [186, 444], [288, 359]]) {
     caja(x, y, 34, 34, C.verde, C.blanco, 17, 'detalle');
@@ -122,7 +122,7 @@ pantalla('ruta', 'Trayecto de referencia', 390, 844, ({ caja, texto, icono, boto
   boton('← Volver al punto', 18, 83, 154, 'detalle', false);
   texto('Cómo llegar', 18, 149, 30, 800);
   texto('EcoPunto Campus UCB Norte', 18, 195, 14, 400, C.tenue);
-  caja(18, 231, 354, 262, '#e7eee6');
+  caja(18, 231, 354, 262, '#dde6ed');
   for (let i = 0; i < 10; i++) caja(82 + i * 18, 414 - i * 13, 9, 5, C.verde, null, 2);
   icono('mapa', 252, 276, 26);
   texto('Trayecto en línea recta', 18, 522, 18, 800);
@@ -213,7 +213,7 @@ pantalla('perfil', 'Perfil y favoritos', 390, 844, ({ caja, texto, icono, boton,
 pantalla('salida', 'Mapa tras cerrar sesión', 390, 844, ({ caja, texto, boton, header, nav }) => {
   header(false);
   texto('Mapa de reciclaje', 18, 100, 30, 800);
-  caja(18, 167, 354, 301, '#e7eee6');
+  caja(18, 167, 354, 301, '#dde6ed');
   texto('Puntos de acopio', 33, 192, 18, 800);
   boton('Explorar el mapa', 33, 246, 157, 'mapa');
   caja(18, 685, 354, 61, C.institucional, null, 9);
@@ -270,7 +270,7 @@ pantalla('admin', 'Web · Gestión de puntos', 1200, 790, ({ caja, texto, boton,
 pantalla('admin-editar', 'Web · Formulario de administración', 1200, 790, ({ caja, texto, boton, panel }) => {
   panel('admin');
   texto('Gestión de puntos', 255, 105, 42, 800);
-  caja(301, 168, 741, 522, '#f8faf7', '#a9bcb3', 15);
+  caja(301, 168, 741, 522, '#f8faf7', '#6e7d92', 15);
   texto('Editar punto', 325, 193, 28, 800);
   for (const [etiqueta, valor, y] of [
     ['Nombre del punto', 'Punto Defensa PET', 246], ['Dirección o referencia', 'Patio central del Campus UCB Norte', 315],
@@ -288,7 +288,7 @@ pantalla('admin-editar', 'Web · Formulario de administración', 1200, 790, ({ c
 pantalla('admin-confirmar', 'Web · Confirmar eliminación', 1200, 790, ({ caja, texto, boton, panel }) => {
   panel('admin');
   texto('Gestión de puntos', 255, 105, 42, 800);
-  caja(468, 246, 459, 232, C.blanco, '#a9bcb3', 15);
+  caja(468, 246, 459, 232, C.blanco, '#6e7d92', 15);
   texto('Eliminar punto', 492, 273, 24, 800);
   texto('Se eliminará Punto Defensa PET del mapa', 492, 320, 15, 400, C.tenue);
   texto('y de los favoritos que lo incluyan.', 492, 345, 15, 400, C.tenue);
