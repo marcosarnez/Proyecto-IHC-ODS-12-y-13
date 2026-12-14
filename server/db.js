@@ -7,6 +7,7 @@ import { MATERIALES } from '../shared/catalogo.js';
 export const archivoBase = () => resolve(process.env.ECOREPORT_DB_PATH || 'data/ecoreport.sqlite');
 const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
 const schemaDepositos = readFileSync(new URL('./depositos.sql', import.meta.url), 'utf8');
+const schemaCredenciales = readFileSync(new URL('./credenciales.sql', import.meta.url), 'utf8');
 
 function transaccionLocal(db, ejecutar) {
   db.exec('BEGIN IMMEDIATE');
@@ -41,7 +42,11 @@ function prepararCatalogo() {
   return cambios;
 }
 
-const MIGRACIONES = [{ version: 1, sql: schema }, { version: 2, sql: schemaDepositos }];
+const MIGRACIONES = [
+  { version: 1, sql: schema },
+  { version: 2, sql: schemaDepositos },
+  { version: 3, sql: schemaCredenciales }
+];
 
 export function abrirBase(ruta = archivoBase()) {
   if (ruta !== ':memory:') mkdirSync(dirname(ruta), { recursive: true });
