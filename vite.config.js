@@ -22,8 +22,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           mapa: resolve('index.html'),
-          admin: resolve('admin/index.html'),
-          defensa: resolve('diapositivas_presentacion.html')
+          admin: resolve('admin/index.html')
         }
       }
     }
