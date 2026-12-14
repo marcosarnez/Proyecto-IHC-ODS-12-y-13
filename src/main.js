@@ -13,7 +13,7 @@ import { renderGuiaView } from './views/GuiaView.js';
 import { renderPerfilView } from './views/PerfilView.js';
 import { renderReportView } from './views/ReportView.js';
 import { mostrarReportePublicado } from './views/SuccessModal.js';
-import { cargarSesion, cerrarSesion, getSesionActual, modoDemo } from './services/authService.js';
+import { cargarSesion, cerrarSesion, getSesionActual } from './services/authService.js';
 import { cargarFavoritos, cargarPuntos, getPuntos, guardarPunto } from './utils/storage.js';
 
 const root = document.getElementById('app');
@@ -54,7 +54,7 @@ function ingresar() {
   mostrarLogin(async () => {
     await sincronizarDatos();
     router.actualizar();
-    mostrarToast(modoDemo() ? 'Sesión de demostración iniciada.' : 'Sesión iniciada. Correo UCB verificado.');
+    mostrarToast('Sesión iniciada.');
   });
 }
 
@@ -75,7 +75,7 @@ function estadoVista(titulo, contenido) {
 function reporte(punto) {
   if (!getSesionActual()) {
     const acceso = estadoVista('Reportar punto', `
-      <p class="text-body">Verifica tu correo UCB para publicar o actualizar un punto de acopio.</p>
+      <p class="text-body">Ingresa con tu cuenta de EcoReport para publicar o actualizar un punto de acopio.</p>
       <div class="acciones"><button class="btn-primary" type="button">Ingresar con correo UCB</button>
       <a class="btn-secondary" href="#mapa">Volver al mapa</a></div>
     `);

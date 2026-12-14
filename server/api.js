@@ -40,7 +40,7 @@ async function leerJson(req, limite = 16 * 1024) {
 }
 
 function requiereSesion(usuario) {
-  if (!usuario) throw new ErrorHttp(401, 'Verifica tu correo UCB para continuar.');
+  if (!usuario) throw new ErrorHttp(401, 'Ingresa con tu cuenta de EcoReport para continuar.');
 }
 
 export function crearApi({ env = process.env, db, alojado = false, correo = configurarCorreo(env, alojado), fechaActual } = {}) {
@@ -70,6 +70,15 @@ export function crearApi({ env = process.env, db, alojado = false, correo = conf
           usuario: usuario ? { ...usuario, impacto: await impactoDe(base, usuario.id) } : null,
           demo: correo.demo, demoProtegida: correo.demoProtegida || false, maxFoto
         });
+      }
+      if (metodo === 'POST' && (ruta === '/api/auth/registro' || ruta === '/api/auth/ingresar')) {
+        const registro = ruta === '/api/auth/registro';
+        const accion = registro ? autenticacion.registrar : autenticacion.ingresar;
+        const reenvio = req.headers['x-forwarded-for'];
+        const ip = alojado && typeof reenvio === 'string' ? reenvio.split(',', 1)[0].trim() : '';
+        const cliente = ip || req.socket?.remoteAddress || 'sin-direccion';
+        const perfil = await accion(await leerJson(req), req, res, cliente);
+        return json(res, registro ? 201 : 200, { usuario: { ...perfil, impacto: await impactoDe(base, perfil.id) } });
       }
       if (ruta === '/api/auth/codigo' && metodo === 'POST') {
         return json(res, 201, await autenticacion.solicitar(await leerJson(req), req.socket?.remoteAddress));

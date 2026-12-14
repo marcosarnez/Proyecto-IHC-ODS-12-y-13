@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import { esCorreoUCBValido, normalizarCorreo } from '../shared/validacion.js';
+import { crearCuentasEstudiante } from './cuentas.js';
 import { ErrorHttp } from './errores.js';
 
 const DIEZ_MINUTOS = 10 * 60 * 1000;
@@ -66,20 +67,47 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     const cookie = req.headers.cookie || '';
     return new RegExp(`(?:^|;\\s*)${NOMBRE_COOKIE}=([A-Za-z0-9_-]{43})(?:;|$)`).exec(cookie)?.[1];
   };
+  const rolDe = (email, metodo) => metodo === 'codigo' && correo.admins.has(email) ? 'admin' : 'estudiante';
   const usuarioActual = async (req) => {
     const token = tokenDe(req);
     if (!token) return null;
     const usuario = await db.una(`
-      SELECT usuarios.id, email, nombre, eco_puntos AS ecoPuntos
+      SELECT usuarios.id, email, nombre, eco_puntos AS ecoPuntos, sesiones.metodo
       FROM sesiones JOIN usuarios ON usuario_id = usuarios.id
       WHERE huella = ? AND expira_en > ?
     `, sha256(token), fechaActual());
-    return usuario ? { ...usuario, rol: correo.admins.has(usuario.email) ? 'admin' : 'estudiante' } : null;
+    if (!usuario) return null;
+    const { metodo, ...perfil } = usuario;
+    return { ...perfil, rol: rolDe(perfil.email, metodo) };
   };
   const cookieSesion = (valor, segundos) => {
     const seguro = correo.seguro ? '; Secure' : '';
     return `${NOMBRE_COOKIE}=${valor}; Path=/; Max-Age=${segundos}; HttpOnly; SameSite=Lax${seguro}`;
   };
+
+  async function iniciarSesion(req, res, metodo, obtenerPerfil) {
+    const fecha = fechaActual();
+    const token = randomBytes(32).toString('base64url');
+    const anterior = tokenDe(req);
+    const perfil = await db.transaccion(async (tx) => {
+      const usuario = await obtenerPerfil(tx, fecha);
+      if (!usuario) return null;
+      await tx.cambiar('DELETE FROM sesiones WHERE expira_en <= ?', fecha);
+      if (anterior) await tx.cambiar('DELETE FROM sesiones WHERE huella = ?', sha256(anterior));
+      await tx.cambiar(`
+        INSERT INTO sesiones (huella, usuario_id, expira_en, metodo) VALUES (?, ?, ?, ?)
+      `, sha256(token), usuario.id, fecha + SESION_MS, metodo);
+      return usuario;
+    });
+    if (!perfil) return null;
+    res.setHeader('Set-Cookie', cookieSesion(token, SESION_MS / 1000));
+    return { ...perfil, rol: rolDe(perfil.email, metodo) };
+  }
+
+  const cuentas = crearCuentasEstudiante(db, {
+    iniciarSesion, secreto, fechaActual,
+    correoReservado: (email) => Object.hasOwn(FUENTES_DEMO, email) || correo.admins.has(email)
+  });
 
   async function solicitar(datos, cliente) {
     if (correo.demoProtegida) {
@@ -95,6 +123,9 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     }
     if (correo.demo && !Object.hasOwn(FUENTES_DEMO, email)) {
       throw new ErrorHttp(422, 'Elige una cuenta de prueba para recibir el código en la bandeja local.', { email: 'Usa una cuenta de demostración.' });
+    }
+    if (!correo.demo && await db.una('SELECT id FROM usuarios WHERE email = ? AND correo_verificado_en = ?', email, '')) {
+      throw new ErrorHttp(409, 'Esta cuenta entra con su contraseña de EcoReport.');
     }
     const nombre = correo.demo ? FUENTES_DEMO[email] : String(datos.nombre || '').trim();
     if (!nombre || nombre.length > 80) throw new ErrorHttp(422, 'Escribe un nombre de hasta 80 caracteres.', { nombre: 'Indica tu nombre.' });
@@ -133,10 +164,7 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     if (typeof datos.id !== 'string' || typeof datos.codigo !== 'string' || !/^\d{6}$/.test(datos.codigo)) {
       throw new ErrorHttp(422, 'Escribe el código de seis dígitos.');
     }
-    const fecha = fechaActual();
-    const token = randomBytes(32).toString('base64url');
-    const viejo = tokenDe(req);
-    const usuario = await db.transaccion(async tx => {
+    const usuario = await iniciarSesion(req, res, 'codigo', async (tx, fecha) => {
       const fila = await tx.una('SELECT * FROM codigos_acceso WHERE id = ?', datos.id);
       if (!fila || fila.expira_en <= fecha || fila.intentos >= 5) return null;
       const huella = firmaCodigo(fila.id, datos.codigo);
@@ -145,19 +173,15 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
         return null;
       }
       await tx.cambiar('DELETE FROM codigos_acceso WHERE id = ?', fila.id);
-      const perfil = await tx.una(`
+      return tx.una(`
         INSERT INTO usuarios (email, nombre, correo_verificado_en) VALUES (?, ?, ?)
         ON CONFLICT (email) DO UPDATE SET nombre = excluded.nombre, correo_verificado_en = excluded.correo_verificado_en
+        WHERE usuarios.correo_verificado_en <> ''
         RETURNING id, nombre, email, eco_puntos AS ecoPuntos
       `, fila.email, fila.nombre, new Date(fecha).toISOString());
-      await tx.cambiar('DELETE FROM sesiones WHERE expira_en <= ?', fecha);
-      if (viejo) await tx.cambiar('DELETE FROM sesiones WHERE huella = ?', sha256(viejo));
-      await tx.cambiar('INSERT INTO sesiones (huella, usuario_id, expira_en) VALUES (?, ?, ?)', sha256(token), perfil.id, fecha + SESION_MS);
-      return perfil;
     });
     if (!usuario) throw new ErrorHttp(422, 'El código es incorrecto, venció o agotó sus intentos. Solicita otro si lo necesitas.');
-    res.setHeader('Set-Cookie', cookieSesion(token, SESION_MS / 1000));
-    return { ...usuario, rol: correo.admins.has(usuario.email) ? 'admin' : 'estudiante' };
+    return usuario;
   }
 
   async function salir(req, res) {
@@ -166,5 +190,5 @@ export function crearAutenticacion(db, correo, fechaActual = Date.now) {
     res.setHeader('Set-Cookie', cookieSesion('', 0));
   }
 
-  return { usuarioActual, solicitar, verificar, salir };
+  return { usuarioActual, solicitar, verificar, salir, registrar: cuentas.registrar, ingresar: cuentas.ingresar };
 }

@@ -24,11 +24,15 @@ export async function cargarSesion() {
 
 export const solicitarCodigo = (email, nombre, claveDemo) => solicitarApi('/auth/codigo', 'POST', { email, nombre, claveDemo });
 
-export async function verificarCodigo(id, codigo) {
-  const sesion = await solicitarApi('/auth/verificar', 'POST', { id, codigo });
+async function iniciarSesion(ruta, datos) {
+  const sesion = await solicitarApi(ruta, 'POST', datos);
   usuario = sesion.usuario;
   return usuario;
 }
+
+export const verificarCodigo = (id, codigo) => iniciarSesion('/auth/verificar', { id, codigo });
+export const registrarEstudiante = (datos) => iniciarSesion('/auth/registro', datos);
+export const ingresarEstudiante = (datos) => iniciarSesion('/auth/ingresar', datos);
 
 export async function cerrarSesion() {
   await solicitarApi('/auth/salir', 'POST');

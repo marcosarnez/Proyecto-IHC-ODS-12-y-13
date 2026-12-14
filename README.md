@@ -27,7 +27,9 @@ npm run dev
 | Panel de administración | [http://127.0.0.1:5173/admin/](http://127.0.0.1:5173/admin/) |
 | Diapositivas de defensa | [http://127.0.0.1:5173/diapositivas_presentacion.html](http://127.0.0.1:5173/diapositivas_presentacion.html) |
 
-En **Ingresar**, elige **Usar cuenta de prueba**, solicita el código y escríbelo tal como aparece en la bandeja local. Desde el mapa se propone `estudiante.demo@ucb.edu.bo` y desde el panel se propone `admin.demo@ucb.edu.bo`. Usar el mismo navegador comparte la sesión entre ambos. Para mostrar los dos roles a la vez, usa una segunda ventana privada.
+Desde el mapa, elige **Ingresar** y luego **Crear cuenta**. Escribe tu nombre y un correo con dominio exacto `@ucb.edu.bo`. Crea una contraseña propia de EcoReport de al menos 15 caracteres. La siguiente vez, ingresa con ese correo y esa contraseña. El alta valida el formato y el dominio, y se completa en la aplicación.
+
+Para mostrar la administración, abre el panel en una ventana privada. El acceso de prueba del panel usa `admin.demo@ucb.edu.bo` y el código de la bandeja. Desde el mapa también puedes abrir **Acceso de prueba** para recuperar el recorrido con `estudiante.demo@ucb.edu.bo`.
 
 Al iniciar se crea `data/ecoreport.sqlite` con seis puntos iniciales. Los cambios se conservan al recargar la página y reiniciar el servidor. La demostración funciona sin servicio de correo. El mapa usa mosaicos de OpenStreetMap y permite consultar la lista y los puntos si los mosaicos no cargan. [Documentación de SQLite en Node.js](https://nodejs.org/download/release/latest-v24.x/docs/api/sqlite.html) · [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
@@ -35,11 +37,12 @@ Al iniciar se crea `data/ecoreport.sqlite` con seis puntos iniciales. Los cambio
 
 ```bash
 npm run db:inspeccionar
+npm run db:inspeccionar -- --cuentas "usuario@ucb.edu.bo"
 npm run db:inspeccionar -- "Punto Defensa PET"
 npm test
 ```
 
-El inspector abre la base en modo lectura y muestra los puntos con su versión, sus materiales y la bitácora. En [el guion de defensa](docs/DEFENSA.md) están los pasos de la demo, el modelo relacional, consultas de lectura y preguntas sobre CRUD, correo, patrones, SOLID e IHC.
+El inspector abre SQLite local en modo lectura. Puedes consultar el ID de una cuenta y cuántos reportes tiene. La consulta de puntos muestra `autor_id`, versión, materiales y bitácora. En [el guion de defensa](docs/DEFENSA.md) están el recorrido, el modelo relacional y las preguntas para el jurado.
 
 La carpeta [diseno/figma](diseno/figma/README.md) contiene los vectores de ambas versiones y los pasos para crear otra copia editable.
 
@@ -50,12 +53,12 @@ La carpeta [diseno/figma](diseno/figma/README.md) contiene los vectores de ambas
 | `src/views/` y `src/components/` | Vistas, formularios, navegación y feedback |
 | `admin/index.html` y `src/admin.js` | Panel web, búsqueda, verificación y bitácora |
 | `src/services/` y `src/utils/storage.js` | Cliente HTTP, sesión y estado disponible para las vistas |
-| `shared/validacion.js` | Reglas de correo y del formulario compartidas con el servidor |
+| `shared/validacion.js` | Reglas de acceso estudiantil y del formulario de reportes |
 | `api/ecoreport.js` y `server/db.js` | Entrada de Vercel y conexión a SQLite local o Turso |
 | `server/api.js` | Contrato HTTP y autorización |
-| `server/autenticacion.js` | Códigos de acceso, sesiones y envío de correo |
+| `server/cuentas.js` y `server/autenticacion.js` | Registro estudiantil, contraseñas, sesiones y acceso por código |
 | `server/puntos.js` | Repositorio CRUD y transacciones |
-| `server/schema.sql` y `server/depositos.sql` | Esquema relacional y migraciones iniciales |
+| `server/schema.sql`, `server/depositos.sql` y `server/credenciales.sql` | Esquema relacional y migraciones |
 
 El perfil permite importar los reportes y favoritos antiguos guardados en ese mismo navegador. La importación requiere una sesión y una acción expresa desde **Mi perfil**. La versión anterior no almacenaba autoría por reporte.
 
@@ -63,9 +66,11 @@ El perfil permite importar los reportes y favoritos antiguos guardados en ese mi
 
 Vercel compila Vite y sirve `/api/` con una función Node.js. La integración de Turso proporciona `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` como variables del servidor. La función aplica las migraciones de SQLite y carga el catálogo inicial al abrir una base nueva. Las operaciones de la demo en línea se guardan en Turso. El inspector de la terminal consulta el SQLite local.
 
-Para habilitar las cuentas ficticias en un despliegue, guarda `ECOREPORT_DEMO_ACCESS` como variable sensible de al menos 16 caracteres. Consulta el mapa sin iniciar sesión. Para reportar o usar el panel de la demo, elige **Usar cuenta de prueba**, escribe la clave compartida por el equipo y copia el código de seis dígitos mostrado en pantalla. Mantén la clave fuera del repositorio público. Los adjuntos en Vercel admiten hasta 2 MiB. [Funciones en Node.js de Vercel](https://vercel.com/docs/functions/runtimes/node-js) · [Integración de Turso en Vercel](https://vercel.com/marketplace/tursocloud).
+Las cuentas estudiantiles se crean desde el mapa y pueden publicar con el rol **estudiante**. La escritura registra el ID de la cuenta en `puntos.autor_id`. La base conserva la huella de la contraseña con scrypt y una sal por cuenta. [OWASP, almacenamiento de contraseñas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 
-## Ejecutar con correo real
+Para habilitar las cuentas ficticias guarda `ECOREPORT_DEMO_ACCESS` como variable sensible de al menos 16 caracteres. En ese acceso, elige **Usar cuenta de prueba**, escribe la clave del equipo y copia el código de seis dígitos de la bandeja. La demostración en el panel usa esa cuenta administrativa. Los adjuntos en Vercel admiten hasta 2 MiB. [Funciones en Node.js de Vercel](https://vercel.com/docs/functions/runtimes/node-js) · [Integración de Turso en Vercel](https://vercel.com/marketplace/tursocloud).
+
+## Configurar el acceso por código enviado al correo
 
 Copia `.env.example` a `.env`. Configura `ECOREPORT_RESEND_KEY`, `ECOREPORT_MAIL_FROM` con un remitente habilitado, `ECOREPORT_ORIGIN` con el origen HTTPS del servidor y `ECOREPORT_ADMIN_EMAILS` con las direcciones UCB autorizadas, separadas por comas. Define `ECOREPORT_DB_PATH` si la base necesita vivir en un volumen persistente. Las claves se leen en Node.js y la bandeja local se desactiva al configurar el proveedor. [API de envío de Resend](https://resend.com/docs/api-reference/emails/send-email).
 
@@ -74,4 +79,4 @@ npm run build
 npm start
 ```
 
-`npm start` sirve la interfaz y la API desde el mismo origen. Para enviar códigos en Vercel, configura el mismo remitente verificado y las variables de correo en el proyecto, con `ECOREPORT_ORIGIN` igual al dominio público HTTPS. La demo pública usa cuentas ficticias y muestra el código en pantalla.
+`npm start` sirve la interfaz y la API desde el mismo origen. Para enviar códigos en Vercel, configura el mismo remitente verificado y las variables de correo en el proyecto, con `ECOREPORT_ORIGIN` igual al dominio público HTTPS. La identidad administrativa se comprueba con una cuenta autorizada y el acceso por código.
