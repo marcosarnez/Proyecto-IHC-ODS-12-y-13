@@ -21,6 +21,10 @@ pnpm-debug.log*
 .env.*.local
 /data/
 
+# Material local de la exposición
+/docs/DEFENSA.md
+/diapositivas_presentacion.html
+
 # Editores y SO
 .vscode/*
 !.vscode/extensions.json
