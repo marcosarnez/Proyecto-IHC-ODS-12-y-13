@@ -43,15 +43,17 @@ export function actualizarPinesMapa(capa, puntos, onSelectPunto) {
 
 export function dibujarOrigen(mapa, coordenadas, etiqueta) {
   return L.circleMarker(coordenadas, {
-    radius: 7, color: 'white', weight: 2, fillColor: '#1B365D', fillOpacity: 1
+    radius: 7, color: 'white', weight: 2, fillOpacity: 1, className: 'pin-origen'
   }).bindTooltip(etiqueta).addTo(mapa);
 }
 
 export function dibujarTrayecto(mapa, origen, punto) {
+  const coordenadas = [origen, [punto.lat, punto.lng]];
+  L.polyline(coordenadas, { className: 'trayecto-contorno', weight: 7, opacity: 1, interactive: false }).addTo(mapa);
+  const linea = L.polyline(coordenadas, {
+    className: 'trayecto-linea', weight: 4, opacity: 1, dashArray: '7, 8', interactive: false
+  }).addTo(mapa);
   dibujarOrigen(mapa, origen, 'Campus UCB Norte');
   marcadorPunto(punto).addTo(mapa);
-  const linea = L.polyline([origen, [punto.lat, punto.lng]], {
-    color: '#1B7A6E', weight: 4, dashArray: '7, 9'
-  }).addTo(mapa);
   mapa.fitBounds(linea.getBounds(), { padding: [40, 40], maxZoom: 16 });
 }

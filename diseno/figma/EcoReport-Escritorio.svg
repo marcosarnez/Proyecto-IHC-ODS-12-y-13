@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2988" height="4732" viewBox="0 0 2988 4732">
 <g id="web-mapa" transform="translate(32 32)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<rect x="16" y="106" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<rect x="16" y="106" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1271" y="14" width="133" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Ingresar</text>
-<rect x="270" y="107" width="1133" height="151" rx="16" fill="#245746" stroke="none"/>
-<path d="M1260 108c-10 48 65 73 141 79m-104-79c-5 32 46 46 104 55m-39-55c10 14 23 24 39 27" stroke="#8cb495" fill="none" stroke-width="1.5"/>
-<text x="295" y="145" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#d4e9d8">Santa Cruz · Campus UCB Norte</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1271" y="14" width="133" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Ingresar</text>
+<rect x="270" y="107" width="1133" height="151" rx="16" fill="#1b365d" stroke="none"/>
+<path d="M1260 108c-10 48 65 73 141 79m-104-79c-5 32 46 46 104 55m-39-55c10 14 23 24 39 27" stroke="#7390ad" fill="none" stroke-width="1.5"/>
+<text x="295" y="145" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f5e7c8">Santa Cruz · Campus UCB Norte</text>
 <text x="295" y="195" font-family="Inter, Arial, sans-serif" font-size="43" font-weight="800" fill="#f3fbf2">Mapa de reciclaje</text>
-<text x="295" y="228" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#dbeee0">Encuentra dónde dejar tus residuos y comparte nuevos puntos de acopio.</text>
-<rect x="1207" y="192" width="168" height="46" rx="9" fill="#f2f8e5" stroke="none"/>
-<text x="1221" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">＋ Reportar punto</text>
-<rect x="270" y="278" width="321" height="48" rx="12" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="286" y="307" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Busca un punto o dirección</text>
-<rect x="604" y="279" width="76" height="46" rx="9" fill="#dbece0" stroke="#cbdccf"/>
-<text x="617" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Todos</text>
-<rect x="688" y="279" width="89" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="701" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Plástico</text>
-<rect x="785" y="279" width="77" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="798" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Vidrio</text>
-<rect x="870" y="279" width="75" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="883" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Papel</text>
-<rect x="953" y="279" width="79" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="966" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Cartón</text>
-<rect x="1040" y="279" width="118" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1053" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Pilas / RAEE</text>
-<rect x="1166" y="279" width="94" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1179" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Metales</text>
+<text x="295" y="228" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#dce8f8">Encuentra dónde dejar tus residuos y comparte nuevos puntos de acopio.</text>
+<rect x="1207" y="192" width="168" height="46" rx="9" fill="#f5e7c8" stroke="none"/>
+<text x="1221" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">＋ Reportar punto</text>
+<rect x="270" y="278" width="321" height="48" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="286" y="307" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Busca un punto o dirección</text>
+<rect x="604" y="279" width="76" height="46" rx="9" fill="#dceee8" stroke="#c9d3df"/>
+<text x="617" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Todos</text>
+<rect x="688" y="279" width="89" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="701" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Plástico</text>
+<rect x="785" y="279" width="77" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="798" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Vidrio</text>
+<rect x="870" y="279" width="75" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="883" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Papel</text>
+<rect x="953" y="279" width="79" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="966" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Cartón</text>
+<rect x="1040" y="279" width="118" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1053" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Pilas / RAEE</text>
+<rect x="1166" y="279" width="94" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1179" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Metales</text>
 <rect x="270" y="343" width="736" height="522" rx="12" fill="#dde9d9" stroke="#bfd3c3"/>
 <rect x="343.6" y="384.76" width="103.04" height="99.18" rx="12" fill="#c4debf" stroke="none"/>
 <rect x="785.1999999999999" y="671.86" width="161.92" height="114.84" rx="12" fill="#c3dcca" stroke="none"/>
@@ -53,77 +53,77 @@
 <rect x="277" y="520.48" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="277" y="624.88" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="277" y="729.28" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
-<path d="M275 786.7 Q564.4000000000001 666.64 836.72 447.4" stroke="#e0be86" stroke-width="8" fill="none"/>
-<rect x="659.8" y="536.8" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<path d="M275 786.7 Q564.4000000000001 666.64 836.72 447.4" stroke="#c4a35a" stroke-width="8" fill="none"/>
+<rect x="659.8" y="536.8" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M674.8 545.8a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="483.15999999999997" y="688.18" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="483.15999999999997" y="688.18" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M498.15999999999997 697.18a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="814.36" y="448.06" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="814.36" y="448.06" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M829.36 457.06a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="542.04" y="599.44" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="542.04" y="599.44" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M557.04 608.44a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<text x="283" y="852" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#456154">Referencia del Campus UCB Norte</text>
-<rect x="1022" y="343" width="381" height="522" rx="12" fill="#edf5ed" stroke="#cbdccf"/>
-<text x="1041" y="379" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Puntos de acopio</text>
-<text x="1041" y="403" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#456154">6 puntos encontrados</text>
-<rect x="1034" y="420" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="448" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">EcoPunto Campus UCB Norte</text>
-<text x="1048" y="472" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Patio central · Km 9 Carretera al Norte</text>
-<text x="1048" y="494" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">0 m · Verificado</text>
-<text x="1353" y="495" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="283" y="852" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#4e6076">Referencia del Campus UCB Norte</text>
+<rect x="1022" y="343" width="381" height="522" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1041" y="379" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Puntos de acopio</text>
+<text x="1041" y="403" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#4e6076">6 puntos encontrados</text>
+<rect x="1034" y="420" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="448" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">EcoPunto Campus UCB Norte</text>
+<text x="1048" y="472" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Patio central · Km 9 Carretera al Norte</text>
+<text x="1048" y="494" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">0 m · Verificado</text>
+<text x="1353" y="495" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="505" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="520" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
-<rect x="1034" y="551" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="579" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">Punto El Remanso</text>
-<text x="1048" y="603" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Av. Principal · Zona Norte</text>
-<text x="1048" y="625" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">1,2 km · Verificado</text>
-<text x="1353" y="626" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="1055" y="520" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
+<rect x="1034" y="551" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="579" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">Punto El Remanso</text>
+<text x="1048" y="603" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Av. Principal · Zona Norte</text>
+<text x="1048" y="625" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">1,2 km · Verificado</text>
+<text x="1353" y="626" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="636" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="651" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
-<rect x="1034" y="682" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="710" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">Punto Cristo Redentor y 8vo Anillo</text>
-<text x="1048" y="734" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Camellón Norte · Av. Cristo Redentor</text>
-<text x="1048" y="756" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">1,7 km · Verificado</text>
-<text x="1353" y="757" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="1055" y="651" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
+<rect x="1034" y="682" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="710" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">Punto Cristo Redentor y 8vo Anillo</text>
+<text x="1048" y="734" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Camellón Norte · Av. Cristo Redentor</text>
+<text x="1048" y="756" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">1,7 km · Verificado</text>
+<text x="1353" y="757" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="767" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="782" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
+<text x="1055" y="782" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
 </g>
 <g id="web-detalle" transform="translate(1516 32)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<rect x="16" y="106" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<rect x="16" y="106" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1240" y="14" width="164" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">★  50 EcoPuntos</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">EcoPunto Campus UCB Norte</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">Patio central · Km 9 Carretera al Norte</text>
-<rect x="271" y="224" width="577" height="55" rx="12" fill="#e4f2e3" stroke="#cbdccf"/>
-<text x="292" y="258" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#186a56">Operativo · Ubicación verificada · Acceso habilitado</text>
-<rect x="271" y="294" width="577" height="185" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="290" y="330" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Materiales aceptados</text>
-<text x="292" y="361" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#182a24">✓  Plástico PET</text>
-<text x="292" y="403" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#182a24">✓  Papel y cartón</text>
-<text x="292" y="445" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#182a24">✓  Pilas / RAEE</text>
-<rect x="271" y="494" width="577" height="164" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="290" y="530" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Horario e indicaciones</text>
-<text x="292" y="562" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#182a24">Lunes a viernes · 07:00 a 21:00</text>
-<text x="292" y="600" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Área de acopio junto al bloque de aulas.</text>
-<rect x="866" y="224" width="537" height="539" rx="12" fill="#edf5ed" stroke="#cbdccf"/>
-<text x="885" y="260" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Ubicación del punto</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1240" y="14" width="164" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">★  50 EcoPuntos</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">EcoPunto Campus UCB Norte</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">Patio central · Km 9 Carretera al Norte</text>
+<rect x="271" y="224" width="577" height="55" rx="12" fill="#e4f2e3" stroke="#c9d3df"/>
+<text x="292" y="258" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#1b7a6e">Operativo · Ubicación verificada · Acceso habilitado</text>
+<rect x="271" y="294" width="577" height="185" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="290" y="330" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Materiales aceptados</text>
+<text x="292" y="361" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#1b365d">✓  Plástico PET</text>
+<text x="292" y="403" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#1b365d">✓  Papel y cartón</text>
+<text x="292" y="445" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="650" fill="#1b365d">✓  Pilas / RAEE</text>
+<rect x="271" y="494" width="577" height="164" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="290" y="530" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Horario e indicaciones</text>
+<text x="292" y="562" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#1b365d">Lunes a viernes · 07:00 a 21:00</text>
+<text x="292" y="600" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Área de acopio junto al bloque de aulas.</text>
+<rect x="866" y="224" width="537" height="539" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="885" y="260" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Ubicación del punto</text>
 <rect x="886" y="280" width="497" height="365" rx="12" fill="#dde9d9" stroke="#bfd3c3"/>
 <rect x="935.7" y="309.2" width="69.58000000000001" height="69.35" rx="12" fill="#c4debf" stroke="none"/>
 <rect x="1233.9" y="509.95" width="109.34" height="80.3" rx="12" fill="#c3dcca" stroke="none"/>
@@ -134,298 +134,298 @@
 <rect x="893" y="404.1" width="483" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="893" y="477.1" width="483" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="893" y="550.1" width="483" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
-<path d="M891 590.25 Q1084.8 506.3 1268.69 353" stroke="#e0be86" stroke-width="8" fill="none"/>
-<rect x="1144.35" y="411" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<path d="M891 590.25 Q1084.8 506.3 1268.69 353" stroke="#c4a35a" stroke-width="8" fill="none"/>
+<rect x="1144.35" y="411" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M1159.35 420a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<text x="899" y="632" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#456154">Referencia del Campus UCB Norte</text>
-<rect x="886" y="682" width="151" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="900" y="710" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Cómo llegar</text>
-<rect x="1048" y="682" width="226" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1062" y="710" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">♡ Guardar en favoritos</text>
+<text x="899" y="632" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#4e6076">Referencia del Campus UCB Norte</text>
+<rect x="886" y="682" width="151" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="900" y="710" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Cómo llegar</text>
+<rect x="1048" y="682" width="226" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1062" y="710" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">♡ Guardar en favoritos</text>
 </g>
 <g id="web-acceso" transform="translate(32 974)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<rect x="16" y="163" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<rect x="16" y="163" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1271" y="14" width="133" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Ingresar</text>
-<rect x="271" y="119" width="1132" height="715" rx="18" fill="#dcecdf" stroke="#c7decf"/>
-<rect x="512" y="146" width="630" height="676" rx="16" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="543" y="201" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#182a24">Ingresar con correo UCB</text>
-<text x="543" y="243" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#456154">Usa una cuenta de prueba para recorrer el formulario.</text>
-<text x="543" y="283" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Nombre</text>
-<rect x="543" y="294" width="567" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="555" y="321" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Estudiante de prueba</text>
-<text x="543" y="365" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Correo institucional</text>
-<rect x="543" y="376" width="567" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="555" y="403" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">estudiante.demo@ucb.edu.bo</text>
-<text x="543" y="447" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Clave de la demo</text>
-<rect x="543" y="458" width="567" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="555" y="485" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">••••••••••••••••</text>
-<rect x="543" y="519" width="567" height="45" rx="12" fill="#e4f1ea" stroke="#cbdccf"/>
-<text x="559" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#186a56">Bandeja de prueba   ·   135728</text>
-<text x="543" y="600" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Código de 6 dígitos</text>
-<rect x="543" y="611" width="567" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="555" y="638" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">135728</text>
-<rect x="543" y="683" width="230" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="557" y="711" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Verificar e ingresar</text>
-<rect x="788" y="683" width="156" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="802" y="711" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Volver al mapa</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1271" y="14" width="133" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Ingresar</text>
+<rect x="271" y="119" width="1132" height="715" rx="18" fill="#e4ecf7" stroke="#c9d3df"/>
+<rect x="512" y="146" width="630" height="676" rx="16" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="543" y="201" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#1b365d">Ingresar con correo UCB</text>
+<text x="543" y="243" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#4e6076">Usa una cuenta de prueba para recorrer el formulario.</text>
+<text x="543" y="283" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Nombre</text>
+<rect x="543" y="294" width="567" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="555" y="321" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Estudiante de prueba</text>
+<text x="543" y="365" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Correo institucional</text>
+<rect x="543" y="376" width="567" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="555" y="403" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">estudiante.demo@ucb.edu.bo</text>
+<text x="543" y="447" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Clave de la demo</text>
+<rect x="543" y="458" width="567" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="555" y="485" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">••••••••••••••••</text>
+<rect x="543" y="519" width="567" height="45" rx="12" fill="#dceee8" stroke="#c9d3df"/>
+<text x="559" y="548" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#1b7a6e">Bandeja de prueba   ·   135728</text>
+<text x="543" y="600" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Código de 6 dígitos</text>
+<rect x="543" y="611" width="567" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="555" y="638" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">135728</text>
+<rect x="543" y="683" width="230" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="557" y="711" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Verificar e ingresar</text>
+<rect x="788" y="683" width="156" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="802" y="711" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Volver al mapa</text>
 </g>
 <g id="web-reporte" transform="translate(1516 974)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<rect x="16" y="163" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<rect x="16" y="163" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1240" y="14" width="164" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">★  50 EcoPuntos</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">Reportar punto</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">Agrega un contenedor al mapa de la comunidad.</text>
-<rect x="271" y="222" width="602" height="386" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="290" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Ubicación del contenedor</text>
-<text x="293" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Nombre del punto</text>
-<rect x="293" y="309" width="551" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Punto Defensa PET</text>
-<text x="293" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Dirección o referencia</text>
-<rect x="293" y="391" width="551" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Patio central del Campus UCB Norte</text>
-<rect x="293" y="453" width="251" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="307" y="481" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Usar ubicación del campus</text>
-<text x="293" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Latitud</text>
-<rect x="293" y="558" width="265" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">−17.6939</text>
-<text x="578" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Longitud</text>
-<rect x="578" y="558" width="266" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="590" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">−63.1481</text>
-<rect x="892" y="222" width="511" height="386" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="911" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Información del punto</text>
-<text x="912" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Condición</text>
-<rect x="912" y="309" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Operativo</text>
-<text x="912" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Horario (opcional)</text>
-<rect x="912" y="391" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Lunes a viernes · 07:00 a 21:00</text>
-<text x="912" y="463" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Indicaciones (opcional)</text>
-<rect x="912" y="474" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="501" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Junto al bloque de aulas</text>
-<rect x="271" y="626" width="602" height="132" rx="12" fill="#f5faf1" stroke="#cbdccf"/>
-<text x="290" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Materiales aceptados</text>
-<text x="293" y="708" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="630" fill="#186a56">✓  Plástico     ✓  Papel      Vidrio      Cartón</text>
-<rect x="892" y="626" width="511" height="132" rx="12" fill="#f5faf1" stroke="#cbdccf"/>
-<text x="911" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Foto del contenedor (opcional)</text>
-<text x="913" y="708" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">JPG, PNG o WebP de hasta 2 MB.</text>
-<rect x="271" y="790" width="182" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="285" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Publicar reporte</text>
-<rect x="466" y="790" width="125" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="480" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Cancelar</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1240" y="14" width="164" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">★  50 EcoPuntos</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">Reportar punto</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">Agrega un contenedor al mapa de la comunidad.</text>
+<rect x="271" y="222" width="602" height="386" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="290" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Ubicación del contenedor</text>
+<text x="293" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Nombre del punto</text>
+<rect x="293" y="309" width="551" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Punto Defensa PET</text>
+<text x="293" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Dirección o referencia</text>
+<rect x="293" y="391" width="551" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Patio central del Campus UCB Norte</text>
+<rect x="293" y="453" width="251" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="307" y="481" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Usar ubicación del campus</text>
+<text x="293" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Latitud</text>
+<rect x="293" y="558" width="265" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">−17.6939</text>
+<text x="578" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Longitud</text>
+<rect x="578" y="558" width="266" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="590" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">−63.1481</text>
+<rect x="892" y="222" width="511" height="386" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="911" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Información del punto</text>
+<text x="912" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Condición</text>
+<rect x="912" y="309" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Operativo</text>
+<text x="912" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Horario (opcional)</text>
+<rect x="912" y="391" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Lunes a viernes · 07:00 a 21:00</text>
+<text x="912" y="463" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Indicaciones (opcional)</text>
+<rect x="912" y="474" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="501" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Junto al bloque de aulas</text>
+<rect x="271" y="626" width="602" height="132" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="290" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Materiales aceptados</text>
+<text x="293" y="708" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="630" fill="#1b7a6e">✓  Plástico     ✓  Papel      Vidrio      Cartón</text>
+<rect x="892" y="626" width="511" height="132" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="911" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Foto del contenedor (opcional)</text>
+<text x="913" y="708" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">JPG, PNG o WebP de hasta 2 MB.</text>
+<rect x="271" y="790" width="182" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="285" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Publicar reporte</text>
+<rect x="466" y="790" width="125" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="480" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Cancelar</text>
 </g>
 <g id="web-publicado" transform="translate(32 1916)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<rect x="16" y="163" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<rect x="16" y="163" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1240" y="14" width="164" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">★  50 EcoPuntos</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">Reportar punto</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">Agrega un contenedor al mapa de la comunidad.</text>
-<rect x="271" y="222" width="602" height="386" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="290" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Ubicación del contenedor</text>
-<text x="293" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Nombre del punto</text>
-<rect x="293" y="309" width="551" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Punto Defensa PET</text>
-<text x="293" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Dirección o referencia</text>
-<rect x="293" y="391" width="551" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Patio central del Campus UCB Norte</text>
-<rect x="293" y="453" width="251" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="307" y="481" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Usar ubicación del campus</text>
-<text x="293" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Latitud</text>
-<rect x="293" y="558" width="265" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="305" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">−17.6939</text>
-<text x="578" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Longitud</text>
-<rect x="578" y="558" width="266" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="590" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">−63.1481</text>
-<rect x="892" y="222" width="511" height="386" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="911" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Información del punto</text>
-<text x="912" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Condición</text>
-<rect x="912" y="309" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Operativo</text>
-<text x="912" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Horario (opcional)</text>
-<rect x="912" y="391" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Lunes a viernes · 07:00 a 21:00</text>
-<text x="912" y="463" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Indicaciones (opcional)</text>
-<rect x="912" y="474" width="470" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="924" y="501" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Junto al bloque de aulas</text>
-<rect x="271" y="626" width="602" height="132" rx="12" fill="#f5faf1" stroke="#cbdccf"/>
-<text x="290" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Materiales aceptados</text>
-<text x="293" y="708" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="630" fill="#186a56">✓  Plástico     ✓  Papel      Vidrio      Cartón</text>
-<rect x="892" y="626" width="511" height="132" rx="12" fill="#f5faf1" stroke="#cbdccf"/>
-<text x="911" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Foto del contenedor (opcional)</text>
-<text x="913" y="708" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">JPG, PNG o WebP de hasta 2 MB.</text>
-<rect x="271" y="790" width="182" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="285" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Publicar reporte</text>
-<rect x="466" y="790" width="125" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="480" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Cancelar</text>
-<rect x="241" y="75" width="1199" height="825" rx="0" fill="#d2e3d6" stroke="none"/>
-<rect x="532" y="218" width="616" height="419" rx="18" fill="#fbfdf9" stroke="#cbdccf"/>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1240" y="14" width="164" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">★  50 EcoPuntos</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">Reportar punto</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">Agrega un contenedor al mapa de la comunidad.</text>
+<rect x="271" y="222" width="602" height="386" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="290" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Ubicación del contenedor</text>
+<text x="293" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Nombre del punto</text>
+<rect x="293" y="309" width="551" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Punto Defensa PET</text>
+<text x="293" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Dirección o referencia</text>
+<rect x="293" y="391" width="551" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Patio central del Campus UCB Norte</text>
+<rect x="293" y="453" width="251" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="307" y="481" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Usar ubicación del campus</text>
+<text x="293" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Latitud</text>
+<rect x="293" y="558" width="265" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="305" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">−17.6939</text>
+<text x="578" y="547" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Longitud</text>
+<rect x="578" y="558" width="266" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="590" y="585" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">−63.1481</text>
+<rect x="892" y="222" width="511" height="386" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="911" y="258" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Información del punto</text>
+<text x="912" y="298" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Condición</text>
+<rect x="912" y="309" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="336" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Operativo</text>
+<text x="912" y="380" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Horario (opcional)</text>
+<rect x="912" y="391" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="418" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Lunes a viernes · 07:00 a 21:00</text>
+<text x="912" y="463" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Indicaciones (opcional)</text>
+<rect x="912" y="474" width="470" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="924" y="501" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Junto al bloque de aulas</text>
+<rect x="271" y="626" width="602" height="132" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="290" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Materiales aceptados</text>
+<text x="293" y="708" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="630" fill="#1b7a6e">✓  Plástico     ✓  Papel      Vidrio      Cartón</text>
+<rect x="892" y="626" width="511" height="132" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="911" y="662" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Foto del contenedor (opcional)</text>
+<text x="913" y="708" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">JPG, PNG o WebP de hasta 2 MB.</text>
+<rect x="271" y="790" width="182" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="285" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Publicar reporte</text>
+<rect x="466" y="790" width="125" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="480" y="818" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Cancelar</text>
+<rect x="241" y="75" width="1199" height="825" rx="0" fill="#ceddef" stroke="none"/>
+<rect x="532" y="218" width="616" height="419" rx="18" fill="#fcf8ef" stroke="#c9d3df"/>
 <rect x="562" y="252" width="57" height="57" rx="28" fill="#e5f2e5" stroke="none"/>
-<text x="580" y="290" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#186a56">✓</text>
-<text x="563" y="365" font-family="Inter, Arial, sans-serif" font-size="37" font-weight="800" fill="#182a24">Punto publicado</text>
-<text x="563" y="405" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#456154">Punto Defensa PET ya está disponible en el mapa.</text>
-<rect x="563" y="441" width="167" height="37" rx="7" fill="#f6ebd0" stroke="none"/>
-<text x="574" y="467" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#825812">★  +50 EcoPuntos</text>
-<rect x="563" y="529" width="142" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="577" y="557" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Ver punto</text>
-<rect x="719" y="529" width="167" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="733" y="557" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Volver al mapa</text>
+<text x="580" y="290" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#1b7a6e">✓</text>
+<text x="563" y="365" font-family="Inter, Arial, sans-serif" font-size="37" font-weight="800" fill="#1b365d">Punto publicado</text>
+<text x="563" y="405" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#4e6076">Punto Defensa PET ya está disponible en el mapa.</text>
+<rect x="563" y="441" width="167" height="37" rx="7" fill="#f5e7c8" stroke="none"/>
+<text x="574" y="467" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#6c4b16">★  +50 EcoPuntos</text>
+<rect x="563" y="529" width="142" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="577" y="557" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Ver punto</text>
+<rect x="719" y="529" width="167" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="733" y="557" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Volver al mapa</text>
 </g>
 <g id="web-perfil" transform="translate(1516 1916)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<rect x="16" y="277" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<rect x="16" y="277" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1240" y="14" width="164" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">★  50 EcoPuntos</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">Mi perfil</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">estudiante.demo@ucb.edu.bo</text>
-<rect x="271" y="227" width="510" height="233" rx="12" fill="#e4f1e3" stroke="#cbdccf"/>
-<text x="290" y="263" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Estudiante de prueba</text>
-<text x="291" y="325" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="750" fill="#825812">★  50 EcoPuntos</text>
-<rect x="291" y="382" width="156" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="305" y="410" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Cerrar sesión</text>
-<rect x="800" y="227" width="603" height="194" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="819" y="263" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">♡ Favoritos</text>
-<text x="820" y="335" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="720" fill="#182a24">EcoPunto Campus UCB Norte</text>
-<text x="820" y="367" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Patio central · Km 9 Carretera al Norte</text>
-<rect x="800" y="438" width="603" height="222" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="819" y="474" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Mis reportes</text>
-<text x="820" y="532" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="720" fill="#182a24">Punto Defensa PET</text>
-<rect x="820" y="571" width="112" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="834" y="599" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Editar</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1240" y="14" width="164" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">★  50 EcoPuntos</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">Mi perfil</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">estudiante.demo@ucb.edu.bo</text>
+<rect x="271" y="227" width="510" height="233" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="290" y="263" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Estudiante de prueba</text>
+<text x="291" y="325" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="750" fill="#6c4b16">★  50 EcoPuntos</text>
+<rect x="291" y="382" width="156" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="305" y="410" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Cerrar sesión</text>
+<rect x="800" y="227" width="603" height="194" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="819" y="263" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">♡ Favoritos</text>
+<text x="820" y="335" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="720" fill="#1b365d">EcoPunto Campus UCB Norte</text>
+<text x="820" y="367" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Patio central · Km 9 Carretera al Norte</text>
+<rect x="800" y="438" width="603" height="222" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="819" y="474" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Mis reportes</text>
+<text x="820" y="532" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="720" fill="#1b365d">Punto Defensa PET</text>
+<rect x="820" y="571" width="112" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="834" y="599" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Editar</text>
 </g>
 <g id="web-guia" transform="translate(32 2858)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<rect x="16" y="220" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<rect x="16" y="220" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1271" y="14" width="133" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Ingresar</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">Guía de reciclaje</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">Prepara tus residuos y estima el aporte de tus depósitos.</text>
-<rect x="271" y="225" width="583" height="388" rx="12" fill="#e4f1e3" stroke="#cbdccf"/>
-<text x="290" y="261" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Estimación de tu aporte</text>
-<text x="292" y="306" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Material</text>
-<rect x="292" y="317" width="338" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="304" y="344" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Botellas de plástico PET</text>
-<text x="650" y="306" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#182a24">Unidades</text>
-<rect x="650" y="317" width="182" height="43" rx="8" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="662" y="344" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">10</text>
-<text x="293" y="424" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#186a56">0,35 kg de masa reciclada estimada</text>
-<text x="293" y="471" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#456154">0,53 kg de CO₂ evitado estimado</text>
-<rect x="293" y="532" width="214" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="307" y="560" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">Ingresar para registrar</text>
-<rect x="876" y="225" width="527" height="472" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="895" y="261" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Cómo separar los materiales</text>
-<text x="896" y="313" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Plástico</text>
-<text x="896" y="371" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Vidrio</text>
-<text x="896" y="429" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Papel</text>
-<text x="896" y="487" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Cartón</text>
-<text x="896" y="545" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Pilas / RAEE</text>
-<text x="896" y="603" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#182a24">▸  Metales</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1271" y="14" width="133" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Ingresar</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">Guía de reciclaje</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">Prepara tus residuos y estima el aporte de tus depósitos.</text>
+<rect x="271" y="225" width="583" height="388" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="290" y="261" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Estimación de tu aporte</text>
+<text x="292" y="306" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Material</text>
+<rect x="292" y="317" width="338" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="304" y="344" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Botellas de plástico PET</text>
+<text x="650" y="306" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1b365d">Unidades</text>
+<rect x="650" y="317" width="182" height="43" rx="8" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="662" y="344" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">10</text>
+<text x="293" y="424" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b7a6e">0,35 kg de masa reciclada estimada</text>
+<text x="293" y="471" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#4e6076">0,53 kg de CO₂ evitado estimado</text>
+<rect x="293" y="532" width="214" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="307" y="560" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">Ingresar para registrar</text>
+<rect x="876" y="225" width="527" height="472" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="895" y="261" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Cómo separar los materiales</text>
+<text x="896" y="313" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Plástico</text>
+<text x="896" y="371" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Vidrio</text>
+<text x="896" y="429" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Papel</text>
+<text x="896" y="487" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Cartón</text>
+<text x="896" y="545" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Pilas / RAEE</text>
+<text x="896" y="603" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="680" fill="#1b365d">▸  Metales</text>
 </g>
 <g id="web-ruta" transform="translate(1516 2858)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<rect x="16" y="106" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<rect x="16" y="106" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1240" y="14" width="164" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">★  50 EcoPuntos</text>
-<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#182a24">Cómo llegar</text>
-<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#456154">EcoPunto Campus UCB Norte</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1240" y="14" width="164" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1254" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">★  50 EcoPuntos</text>
+<text x="275" y="151" font-family="Inter, Arial, sans-serif" font-size="41" font-weight="800" fill="#1b365d">Cómo llegar</text>
+<text x="275" y="189" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="#4e6076">EcoPunto Campus UCB Norte</text>
 <rect x="271" y="220" width="741" height="607" rx="12" fill="#dde9d9" stroke="#bfd3c3"/>
 <rect x="345.1" y="268.56" width="103.74000000000001" height="115.33" rx="12" fill="#c4debf" stroke="none"/>
 <rect x="789.6999999999999" y="602.4100000000001" width="163.02" height="133.54" rx="12" fill="#c3dcca" stroke="none"/>
@@ -436,69 +436,69 @@
 <rect x="278" y="426.38" width="727" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="278" y="547.78" width="727" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="278" y="669.1800000000001" width="727" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
-<path d="M276 735.9499999999999 Q567.4000000000001 596.3399999999999 841.57 341.4" stroke="#e0be86" stroke-width="8" fill="none"/>
-<rect x="663.55" y="447.8" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<path d="M276 735.9499999999999 Q567.4000000000001 596.3399999999999 841.57 341.4" stroke="#c4a35a" stroke-width="8" fill="none"/>
+<rect x="663.55" y="447.8" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M678.55 456.8a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="485.71000000000004" y="623.8299999999999" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="485.71000000000004" y="623.8299999999999" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M500.71000000000004 632.8299999999999a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="819.16" y="344.61" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="819.16" y="344.61" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M834.16 353.61a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="544.99" y="520.64" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="544.99" y="520.64" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M559.99 529.64a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<text x="284" y="814" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#456154">Referencia del Campus UCB Norte</text>
-<rect x="1030" y="220" width="373" height="299" rx="12" fill="#edf5ed" stroke="#cbdccf"/>
-<text x="1049" y="256" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Desde Campus UCB Norte</text>
-<text x="1049" y="310" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="760" fill="#182a24">Trayecto en línea recta</text>
-<text x="1049" y="348" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Tiempo y distancia de referencia.</text>
-<rect x="1049" y="397" width="207" height="46" rx="9" fill="#186a56" stroke="none"/>
-<text x="1063" y="425" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fbfdf9">He llegado al punto</text>
-<rect x="1049" y="451" width="154" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1063" y="479" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Cancelar ruta</text>
+<text x="284" y="814" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#4e6076">Referencia del Campus UCB Norte</text>
+<rect x="1030" y="220" width="373" height="299" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1049" y="256" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Desde Campus UCB Norte</text>
+<text x="1049" y="310" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="760" fill="#1b365d">Trayecto en línea recta</text>
+<text x="1049" y="348" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Tiempo y distancia de referencia.</text>
+<rect x="1049" y="397" width="207" height="46" rx="9" fill="#1b7a6e" stroke="none"/>
+<text x="1063" y="425" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fcf8ef">He llegado al punto</text>
+<rect x="1049" y="451" width="154" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1063" y="479" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Cancelar ruta</text>
 </g>
 <g id="web-salida" transform="translate(32 3800)">
-<rect x="0" y="0" width="1440" height="900" rx="0" fill="#e8f0e9" stroke="none"/>
-<rect x="0" y="0" width="241" height="900" rx="0" fill="#173b33" stroke="none"/>
-<rect x="25" y="24" width="38" height="38" rx="10" fill="#286f59" stroke="none"/>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f2ebde" stroke="none"/>
+<rect x="0" y="0" width="241" height="900" rx="0" fill="#1b365d" stroke="none"/>
+<rect x="25" y="24" width="38" height="38" rx="10" fill="#1b7a6e" stroke="none"/>
 <path d="M35 51c0-11 12-14 18-15-1 11-5 17-13 17m-7 2l13-11" stroke="#f8fff6" stroke-width="2" fill="none"/>
-<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fbfdf9">EcoReport</text>
-<rect x="16" y="106" width="209" height="48" rx="8" fill="#2e5f50" stroke="none"/>
-<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">⌖</text>
-<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Mapa</text>
-<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">+</text>
-<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Reportar</text>
-<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">▤</text>
-<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Guía</text>
-<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#bbdeca">○</text>
-<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#f7faf5">Perfil</text>
-<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#204b3e"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#255344"/>
+<text x="76" y="52" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#fcf8ef">EcoReport</text>
+<rect x="16" y="106" width="209" height="48" rx="8" fill="#304d73" stroke="none"/>
+<text x="33" y="136" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">⌖</text>
+<text x="62" y="136" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Mapa</text>
+<text x="33" y="193" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">+</text>
+<text x="62" y="193" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Reportar</text>
+<text x="33" y="250" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">▤</text>
+<text x="62" y="250" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Guía</text>
+<text x="33" y="307" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#dce8f8">○</text>
+<text x="62" y="307" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="680" fill="#e4ecf7">Perfil</text>
+<path d="M0 726c112-80 182-62 241 15v159H0z" fill="#274364"/><path d="M0 801c87-30 180-22 241 40v59H0z" fill="#304d73"/>
 <text x="32" y="862" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#eaf5e8">Administración web</text>
-<rect x="241" y="0" width="1199" height="74" rx="0" fill="#f7faf5" stroke="none"/>
-<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#456154">Campus UCB Norte · Santa Cruz</text>
-<rect x="1271" y="14" width="133" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">Ingresar</text>
-<rect x="270" y="107" width="1133" height="151" rx="16" fill="#245746" stroke="none"/>
-<path d="M1260 108c-10 48 65 73 141 79m-104-79c-5 32 46 46 104 55m-39-55c10 14 23 24 39 27" stroke="#8cb495" fill="none" stroke-width="1.5"/>
-<text x="295" y="145" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#d4e9d8">Santa Cruz · Campus UCB Norte</text>
+<rect x="241" y="0" width="1199" height="74" rx="0" fill="#e4ecf7" stroke="none"/>
+<text x="274" y="44" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="670" fill="#4e6076">Campus UCB Norte · Santa Cruz</text>
+<rect x="1271" y="14" width="133" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1285" y="42" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">Ingresar</text>
+<rect x="270" y="107" width="1133" height="151" rx="16" fill="#1b365d" stroke="none"/>
+<path d="M1260 108c-10 48 65 73 141 79m-104-79c-5 32 46 46 104 55m-39-55c10 14 23 24 39 27" stroke="#7390ad" fill="none" stroke-width="1.5"/>
+<text x="295" y="145" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#f5e7c8">Santa Cruz · Campus UCB Norte</text>
 <text x="295" y="195" font-family="Inter, Arial, sans-serif" font-size="43" font-weight="800" fill="#f3fbf2">Mapa de reciclaje</text>
-<text x="295" y="228" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#dbeee0">Encuentra dónde dejar tus residuos y comparte nuevos puntos de acopio.</text>
-<rect x="1207" y="192" width="168" height="46" rx="9" fill="#f2f8e5" stroke="none"/>
-<text x="1221" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#173b33">＋ Reportar punto</text>
-<rect x="270" y="278" width="321" height="48" rx="12" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="286" y="307" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#456154">Busca un punto o dirección</text>
-<rect x="604" y="279" width="76" height="46" rx="9" fill="#dbece0" stroke="#cbdccf"/>
-<text x="617" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Todos</text>
-<rect x="688" y="279" width="89" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="701" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Plástico</text>
-<rect x="785" y="279" width="77" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="798" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Vidrio</text>
-<rect x="870" y="279" width="75" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="883" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Papel</text>
-<rect x="953" y="279" width="79" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="966" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Cartón</text>
-<rect x="1040" y="279" width="118" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1053" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Pilas / RAEE</text>
-<rect x="1166" y="279" width="94" height="46" rx="9" fill="#f7faf5" stroke="#cbdccf"/>
-<text x="1179" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#173b33">Metales</text>
+<text x="295" y="228" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="500" fill="#dce8f8">Encuentra dónde dejar tus residuos y comparte nuevos puntos de acopio.</text>
+<rect x="1207" y="192" width="168" height="46" rx="9" fill="#f5e7c8" stroke="none"/>
+<text x="1221" y="220" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#1b365d">＋ Reportar punto</text>
+<rect x="270" y="278" width="321" height="48" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="286" y="307" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" fill="#4e6076">Busca un punto o dirección</text>
+<rect x="604" y="279" width="76" height="46" rx="9" fill="#dceee8" stroke="#c9d3df"/>
+<text x="617" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Todos</text>
+<rect x="688" y="279" width="89" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="701" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Plástico</text>
+<rect x="785" y="279" width="77" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="798" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Vidrio</text>
+<rect x="870" y="279" width="75" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="883" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Papel</text>
+<rect x="953" y="279" width="79" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="966" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Cartón</text>
+<rect x="1040" y="279" width="118" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1053" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Pilas / RAEE</text>
+<rect x="1166" y="279" width="94" height="46" rx="9" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1179" y="307" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="680" fill="#1b365d">Metales</text>
 <rect x="270" y="343" width="736" height="522" rx="12" fill="#dde9d9" stroke="#bfd3c3"/>
 <rect x="343.6" y="384.76" width="103.04" height="99.18" rx="12" fill="#c4debf" stroke="none"/>
 <rect x="785.1999999999999" y="671.86" width="161.92" height="114.84" rx="12" fill="#c3dcca" stroke="none"/>
@@ -509,41 +509,41 @@
 <rect x="277" y="520.48" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="277" y="624.88" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
 <rect x="277" y="729.28" width="722" height="7" rx="0" fill="#f5f8ed" stroke="none"/>
-<path d="M275 786.7 Q564.4000000000001 666.64 836.72 447.4" stroke="#e0be86" stroke-width="8" fill="none"/>
-<rect x="659.8" y="536.8" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<path d="M275 786.7 Q564.4000000000001 666.64 836.72 447.4" stroke="#c4a35a" stroke-width="8" fill="none"/>
+<rect x="659.8" y="536.8" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M674.8 545.8a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="483.15999999999997" y="688.18" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="483.15999999999997" y="688.18" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M498.15999999999997 697.18a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="814.36" y="448.06" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="814.36" y="448.06" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M829.36 457.06a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<rect x="542.04" y="599.44" width="30" height="30" rx="15" fill="#186a56" stroke="#fbfdf9"/>
+<rect x="542.04" y="599.44" width="30" height="30" rx="15" fill="#1b7a6e" stroke="#fcf8ef"/>
 <path d="M557.04 608.44a4 4 0 0 1 4 4c0 3-4 7-4 7s-4-4-4-7a4 4 0 0 1 4-4z" fill="none" stroke="#fff" stroke-width="1.5"/>
-<text x="283" y="852" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#456154">Referencia del Campus UCB Norte</text>
-<rect x="1022" y="343" width="381" height="522" rx="12" fill="#edf5ed" stroke="#cbdccf"/>
-<text x="1041" y="379" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#182a24">Puntos de acopio</text>
-<text x="1041" y="403" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#456154">6 puntos encontrados</text>
-<rect x="1034" y="420" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="448" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">EcoPunto Campus UCB Norte</text>
-<text x="1048" y="472" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Patio central · Km 9 Carretera al Norte</text>
-<text x="1048" y="494" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">0 m · Verificado</text>
-<text x="1353" y="495" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="283" y="852" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#4e6076">Referencia del Campus UCB Norte</text>
+<rect x="1022" y="343" width="381" height="522" rx="12" fill="#e4ecf7" stroke="#c9d3df"/>
+<text x="1041" y="379" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="750" fill="#1b365d">Puntos de acopio</text>
+<text x="1041" y="403" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#4e6076">6 puntos encontrados</text>
+<rect x="1034" y="420" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="448" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">EcoPunto Campus UCB Norte</text>
+<text x="1048" y="472" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Patio central · Km 9 Carretera al Norte</text>
+<text x="1048" y="494" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">0 m · Verificado</text>
+<text x="1353" y="495" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="505" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="520" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
-<rect x="1034" y="551" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="579" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">Punto El Remanso</text>
-<text x="1048" y="603" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Av. Principal · Zona Norte</text>
-<text x="1048" y="625" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">1,2 km · Verificado</text>
-<text x="1353" y="626" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="1055" y="520" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
+<rect x="1034" y="551" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="579" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">Punto El Remanso</text>
+<text x="1048" y="603" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Av. Principal · Zona Norte</text>
+<text x="1048" y="625" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">1,2 km · Verificado</text>
+<text x="1353" y="626" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="636" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="651" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
-<rect x="1034" y="682" width="354" height="119" rx="12" fill="#fbfdf9" stroke="#cbdccf"/>
-<text x="1048" y="710" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#182a24">Punto Cristo Redentor y 8vo Anillo</text>
-<text x="1048" y="734" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#456154">Camellón Norte · Av. Cristo Redentor</text>
-<text x="1048" y="756" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#186a56">1,7 km · Verificado</text>
-<text x="1353" y="757" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#186a56">♡</text>
+<text x="1055" y="651" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
+<rect x="1034" y="682" width="354" height="119" rx="12" fill="#fcf8ef" stroke="#c9d3df"/>
+<text x="1048" y="710" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="760" fill="#1b365d">Punto Cristo Redentor y 8vo Anillo</text>
+<text x="1048" y="734" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#4e6076">Camellón Norte · Av. Cristo Redentor</text>
+<text x="1048" y="756" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="660" fill="#1b7a6e">1,7 km · Verificado</text>
+<text x="1353" y="757" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="660" fill="#1b7a6e">♡</text>
 <rect x="1048" y="767" width="67" height="21" rx="5" fill="#e3efdf" stroke="none"/>
-<text x="1055" y="782" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#186a56">Plástico</text>
-<rect x="1003" y="796" width="386" height="63" rx="12" fill="#173b33" stroke="none"/>
-<text x="1020" y="835" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="680" fill="#fbfdf9">Sesión cerrada. Estás explorando como invitado.</text>
+<text x="1055" y="782" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#1b7a6e">Plástico</text>
+<rect x="1003" y="796" width="386" height="63" rx="12" fill="#1b365d" stroke="none"/>
+<text x="1020" y="835" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="680" fill="#fcf8ef">Sesión cerrada. Estás explorando como invitado.</text>
 </g>
 </svg>

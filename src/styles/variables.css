@@ -1,35 +1,44 @@
 :root {
-  /* Paleta Corporativa EcoMapa UCB */
-  --color-primary: #186a56;
-  --color-primary-hover: #104f40;
-  --color-primary-light: #e4f1ea;
-  --color-primary-surface: #eff7f2;
+  /* Paleta del informe de IHC, sección 17.1 */
+  --color-primary: #1b7a6e;
+  --color-primary-hover: #14564e;
+  --color-primary-light: #dceee8;
+  --color-primary-surface: #eef6f2;
 
-  --color-secondary: #193d36;
+  --color-secondary: #1b365d;
   --color-secondary-hover: #132742;
-  --color-secondary-light: #EBF0F7;
+  --color-secondary-active: #304d73;
+  --color-secondary-light: #e4ecf7;
 
-  --color-accent: #825812;
-  --color-accent-light: #fbf1da;
+  --color-accent: #c4a35a;
+  --color-accent-light: #f5e7c8;
+  --color-accent-ink: #6c4b16;
 
   /* Estados de Sistema */
-  --color-success: #186a56;
-  --color-warning: #80500f;
-  --color-danger: #a32235;
-  --color-info: #225c82;
+  --color-success: #2e7d32;
+  --color-success-ink: #27652c;
+  --color-success-light: #e6f1e5;
+  --color-danger: #b3282c;
 
   /* Superficies y Fondos */
-  --bg-app: #f4f6f2;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #eff3ee;
-  --border-color: #dce5dd;
-  --border-focus: #186a56;
+  --bg-app: #f2ebde;
+  --bg-warm: #ebddc6;
+  --bg-card: #fcf8ef;
+  --bg-control: #fffdf8;
+  --bg-subtle: var(--color-secondary-light);
+  --bg-workspace: radial-gradient(ellipse at 100% 0%, var(--bg-subtle), transparent 54%),
+    linear-gradient(151deg, var(--bg-app) 20%, var(--bg-warm));
+  --border-color: #c9d3df;
+  --border-warm: #d8c7a4;
+  --border-control: #6e7d92;
+  --border-focus: var(--color-primary);
 
   /* Jerarquía de Texto */
-  --text-main: #182a24;
-  --text-body: #3b5046;
-  --text-muted: #53665c;
-  --text-inverse: #FFFFFF;
+  --text-main: var(--color-secondary);
+  --text-body: #354860;
+  --text-muted: #4e6076;
+  --text-inverse: #fffdf8;
+  --text-inverse-muted: #dce8f8;
 
   /* Espaciado Modular (Base 4px / 8px) */
   --space-xs: 4px;

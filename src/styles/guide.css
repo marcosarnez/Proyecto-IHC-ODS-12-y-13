@@ -1,10 +1,11 @@
 .guide-view-container { display: grid; gap: 20px; width: min(100%, 840px); margin: 0 auto; }
 .guide-card { display: grid; gap: 10px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 18px; }
+.guide-card:has(.guide-calculo) { background: var(--bg-subtle); }
 .guide-calculo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(100px, 1fr); gap: 9px; }
 .guide-calculo label > span { display: block; margin-bottom: 3px; }
 .calc-results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.calc-result-box { display: grid; gap: 3px; background: var(--color-primary-surface); border-radius: 8px; padding: 10px; }
-.calc-val { color: var(--color-primary-hover); font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 750; }
+.calc-result-box { display: grid; gap: 3px; background: var(--bg-control); border-radius: 8px; padding: 10px; }
+.calc-val { color: var(--color-secondary); font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 750; }
 .calc-lbl { color: var(--text-muted); font-size: .76rem; }
 .guide-card .btn-primary { justify-self: start; }
 .guide-accordion-item { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-card); }
@@ -14,5 +15,4 @@
 @media (min-width: 1050px) {
   .guide-view-container { width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
   .guide-view-container > .page-heading { grid-column: 1 / -1; }
-  .guide-view-container > .guide-card:first-of-type { background: #eaf3e8; border-color: #c9dccd; }
 }
