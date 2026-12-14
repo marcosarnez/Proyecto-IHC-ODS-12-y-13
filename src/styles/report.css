@@ -53,12 +53,12 @@
     column-gap: 18px;
     row-gap: 12px;
   }
-  .reporte-ubicacion { grid-area: ubicacion; }
-  .reporte-materiales { grid-area: materiales; }
-  .reporte-informacion { grid-area: informacion; }
-  .reporte-evidencia { grid-area: evidencia; }
-  .report-view-container [data-error-general] { grid-area: error; }
-  .form-acciones { grid-area: pie; }
+  .report-view-container:not(.reporte-admin) .reporte-ubicacion { grid-area: ubicacion; }
+  .report-view-container:not(.reporte-admin) .reporte-materiales { grid-area: materiales; }
+  .report-view-container:not(.reporte-admin) .reporte-informacion { grid-area: informacion; }
+  .report-view-container:not(.reporte-admin) .reporte-evidencia { grid-area: evidencia; }
+  .report-view-container:not(.reporte-admin) [data-error-general] { grid-area: error; }
+  .report-view-container:not(.reporte-admin) .form-acciones { grid-area: pie; }
   .report-view-container .form-section { padding: 15px 19px 20px; }
 }
 
